@@ -494,6 +494,13 @@ details:not([open]) > div { display: none; }
 .exam-scoring { padding-top: .55rem; margin: .7rem 0 0; border-top: 1px dashed var(--line); font-size: .86rem; }
 .exam-scoring strong { display: block; color: var(--blue); margin-bottom: .2rem; }
 
+
+.guide-switcher { margin:0 0 1rem; font-family:var(--sans); font-size:.9rem }
+.guide-switcher a { display:inline-flex; color:var(--ink); background:var(--panel);
+    padding:.42rem .7rem; border:1px solid var(--line); border-radius:7px; text-decoration:none }
+.guide-switcher a:hover,.guide-switcher a:focus-visible { border-color:var(--blue) }
+.guide-switcher .en-text { margin-top:.12rem }
+@media print { .guide-switcher { display:none } }
 </style>
 </head>
 <body>
@@ -521,7 +528,7 @@ details:not([open]) > div { display: none; }
 <main id="main">
 <div class="wrap">
 
-<header class="hero">
+<header class="hero"><nav class="guide-switcher" aria-label="周次导航 / Week navigation"><a href="weeks-3-4.html"><span class="language-pair"><span class="zh-text" lang="zh-CN">第 3–4 周讲义 →</span><span class="en-text" lang="en">Weeks 3–4 guide →</span></span></a></nav>
   <h1><span class="language-pair"><span class="zh-text" lang="zh-CN">EBU6502 云计算中英图文复习</span><span class="en-text" lang="en">EBU6502 Cloud Computing Revision</span></span></h1>
   <p class="lead"><span class="language-pair"><span class="zh-text" lang="zh-CN">云计算图文讲义，涵盖 MapReduce、Spark、CDN、NoSQL、图处理、数据中心、AWS 和 CUDA，配套例题、自测和限时模拟。</span><span class="en-text" lang="en">A bilingual cloud computing guide covering MapReduce, Spark, CDNs, NoSQL, graph processing, data centres, AWS and CUDA, with worked examples, self-tests and timed practice.</span></span></p>
   
