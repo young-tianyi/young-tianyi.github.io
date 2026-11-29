@@ -54,4 +54,4 @@ The active portrait is now `portrait-selected.png`, the colored illustration exp
 
 ## GitHub star counts
 
-Each publication code link shows its repository star count. The browser refreshes counts from GitHub's public repository API, caches successful responses for 15 minutes, and refreshes while the page is visible or when returning to it. No token is used. On network errors or API rate limits, the last available count stays visible and code links remain usable. The hover text records the successful update time.
+Each publication code link shows its repository star count. The browser checks GitHub’s public repository API when the page opens, regains focus, or reconnects, and every four minutes while visible. A short cooldown prevents duplicate requests when browser events fire together. Saved counts appear immediately and remain visible if a check fails. The hover text shows when the displayed count was last checked.

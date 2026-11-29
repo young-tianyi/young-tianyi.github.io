@@ -46,48 +46,104 @@ document.getElementById('close-dialog').addEventListener('click',()=>dialog.clos
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 document.getElementById('copy-citation').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(citationText.textContent);status.textContent=language==='zh'?'已复制':'Copied'}catch{const s=window.getSelection();s.removeAllRanges();const r=document.createRange();r.selectNodeContents(citationText);s.addRange(r);status.textContent=language==='zh'?'请复制已选中的文本':'Please copy the selected text'}});
 
-// Public repository metadata only; retain the last count if GitHub is unavailable.
-const starCacheTtl=15*60*1000;
-const starRequests=new Set();
-const starLastAttempt=new Map();
-function validStarCount(value){return Number.isSafeInteger(value)&&value>=0}
-async function refreshGithubStars(link){
-  const repo=link.dataset.githubRepo;
-  const badge=link.querySelector('.github-stars');
-  if(!badge||!/^[-\w.]+\/[-\w.]+$/.test(repo))return;
-  const render=(count,updatedAt)=>{
-    badge.textContent='★ '+new Intl.NumberFormat('en-US').format(count);
-    badge.setAttribute('aria-label',count+' GitHub stars');
-    badge.title='GitHub stars · Updated '+new Date(updatedAt).toLocaleString();
-  };
-  render(Number(badge.dataset.count),Number(badge.dataset.updatedAt));
-  const key='github-stars:v1:'+repo;
-  try{
-    const cached=JSON.parse(localStorage.getItem(key));
-    if(cached&&validStarCount(cached.count)&&Number.isFinite(cached.updatedAt)&&cached.updatedAt>0&&cached.updatedAt<=Date.now()){
-      render(cached.count,cached.updatedAt);
-      if(Date.now()-cached.updatedAt<starCacheTtl)return;
+// Check GitHub whenever the page becomes active, and keep the last known counts offline.
+const starRefreshInterval = 4 * 60 * 1000;
+const starRefreshCooldown = 15 * 1000;
+const starCachePrefix = 'github-stars:v1:';
+const starNumberFormat = new Intl.NumberFormat('en-US');
+let lastStarRefresh = -Infinity;
+let starRetryAfter = 0;
+let starRefreshInProgress = false;
+
+function validStarCount(count) {
+  return Number.isSafeInteger(count) && count >= 0;
+}
+
+function renderGithubStars(badge, count, updatedAt) {
+  badge.textContent = '★ ' + starNumberFormat.format(count);
+  badge.setAttribute('aria-label', count + ' GitHub stars');
+  badge.title = 'GitHub stars · Checked ' + new Date(updatedAt).toLocaleString();
+}
+
+const starBadges = [];
+for (const link of document.querySelectorAll('[data-github-repo]')) {
+  const repo = link.dataset.githubRepo;
+  const badge = link.querySelector('.github-stars');
+  if (!badge || !/^[-\w.]+\/[-\w.]+$/.test(repo)) continue;
+
+  const key = starCachePrefix + repo;
+  let count = Number(badge.dataset.count);
+  let updatedAt = Number(badge.dataset.updatedAt);
+  try {
+    const cached = JSON.parse(localStorage.getItem(key));
+    if (cached && validStarCount(cached.count) && Number.isFinite(cached.updatedAt)
+        && cached.updatedAt > updatedAt && cached.updatedAt <= Date.now()) {
+      ({ count, updatedAt } = cached);
     }
-  }catch{}
-  if(starRequests.has(repo)||Date.now()-(starLastAttempt.get(repo)||0)<60000)return;
-  starRequests.add(repo);starLastAttempt.set(repo,Date.now());
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),6000);
-  try{
-    const response=await fetch('https://api.github.com/repos/'+repo,{headers:{Accept:'application/vnd.github+json'},signal:controller.signal,credentials:'omit'});
-    if(!response.ok)return;
-    const data=await response.json();
-    if(!validStarCount(data.stargazers_count))return;
-    const updatedAt=Date.now();
-    badge.dataset.count=String(data.stargazers_count);badge.dataset.updatedAt=String(updatedAt);
-    render(data.stargazers_count,updatedAt);
-    try{localStorage.setItem(key,JSON.stringify({count:data.stargazers_count,updatedAt}))}catch{}
-  }catch{}finally{clearTimeout(timeout);starRequests.delete(repo)}
+  } catch {}
+  renderGithubStars(badge, count, updatedAt);
+  starBadges.push({ repo, badge, key });
 }
-function refreshVisibleStarCounts(){
-  if(document.visibilityState!=='visible')return;
-  document.querySelectorAll('[data-github-repo]').forEach(link=>{void refreshGithubStars(link)});
+
+async function refreshGithubStars({ repo, badge, key }) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch('https://api.github.com/repos/' + repo, {
+      headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-store',
+      signal: controller.signal,
+      credentials: 'omit',
+    });
+
+    const remaining = response.headers.get('x-ratelimit-remaining');
+    if (remaining === '0' || response.status === 403 || response.status === 429) {
+      const now = Date.now();
+      const retryDelay = Number(response.headers.get('retry-after')) * 1000;
+      const resetAt = Number(response.headers.get('x-ratelimit-reset')) * 1000;
+      const retryAt = Math.max(retryDelay > 0 ? now + retryDelay : 0, remaining === '0' ? resetAt : 0);
+      starRetryAfter = retryAt > now ? retryAt : now + 60 * 1000;
+    }
+
+    if (!response.ok) return;
+    const { stargazers_count: count } = await response.json();
+    if (!validStarCount(count)) return;
+
+    const updatedAt = Date.now();
+    renderGithubStars(badge, count, updatedAt);
+    try {
+      localStorage.setItem(key, JSON.stringify({ count, updatedAt }));
+    } catch {}
+  } catch {
+    // Keep the visible count if the connection fails or the request times out.
+  } finally {
+    clearTimeout(timeout);
+  }
 }
-refreshVisibleStarCounts();
-setInterval(refreshVisibleStarCounts,starCacheTtl);
-document.addEventListener('visibilitychange',refreshVisibleStarCounts);
+
+async function refreshVisibleStarCounts() {
+  const now = Date.now();
+  if (document.visibilityState !== 'visible' || navigator.onLine === false
+      || starRefreshInProgress || now < starRetryAfter
+      || now - lastStarRefresh < starRefreshCooldown) return;
+
+  lastStarRefresh = now;
+  starRefreshInProgress = true;
+  try {
+    for (const entry of starBadges) {
+      if (document.visibilityState !== 'visible' || Date.now() < starRetryAfter) break;
+      await refreshGithubStars(entry);
+    }
+  } finally {
+    starRefreshInProgress = false;
+  }
+}
+
+void refreshVisibleStarCounts();
+setInterval(refreshVisibleStarCounts, starRefreshInterval);
+document.addEventListener('visibilitychange', refreshVisibleStarCounts);
+window.addEventListener('focus', refreshVisibleStarCounts);
+window.addEventListener('online', refreshVisibleStarCounts);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) void refreshVisibleStarCounts();
+});
