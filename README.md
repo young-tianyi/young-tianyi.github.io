@@ -13,11 +13,11 @@ To add a portrait, upload a photo and set `portrait` in `profile.js` to its file
 
 ## Publish
 
-Repository: `Silence-ai423/silence-ai423.github.io`
+Repository: `young-tianyi/young-tianyi.github.io`
 
 In **Settings → Pages**, choose **Deploy from a branch → main → / (root)** and save.
 
-Website: https://silence-ai423.github.io/
+Website: https://young-tianyi.github.io/
 
 ## Sources and credits
 

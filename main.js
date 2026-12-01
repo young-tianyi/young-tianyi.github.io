@@ -1,6 +1,5 @@
 const profile=window.PROFILE;
 let language='en';
-document.title=profile.name;
 document.getElementById('name').textContent=profile.name+(profile.chineseName?' / '+profile.chineseName:'');
 
 const links=document.getElementById('profile-links');links.replaceChildren();
