@@ -9,6 +9,9 @@ A bilingual academic homepage for GitHub Pages. The original site used [Jon Barr
 - Edit `style.css` for responsive layouts and typography.
 - Edit `main.js` for navigation, language switching, BibTeX and GitHub stars.
 - Edit `scene.js` to change the depth palette or point cloud projection.
+- Edit `basketball.js` for the bouncing ball in the footer. It plays once on entry and again on click, tap or keyboard activation. Reduced motion skips the animation.
+
+The TY mark is drawn with the same path in the navigation link and `favicon.svg`. Its orange dot and the basketball use the `--orange` accent in `style.css`.
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` at the repository root and visit http://127.0.0.1:8000/ to preview all views. Browsers restrict canvas pixel access when opening separate files over `file://`.
 

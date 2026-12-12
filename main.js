@@ -113,6 +113,7 @@ function setLanguage(lang) {
   document.querySelector('[data-view="depth"]').title = lang === 'zh' ? '估算的相对深度' : 'Estimated relative depth';
   document.querySelector('[data-view="points"]').title = lang === 'zh' ? '移动指针探索点云' : 'Move the pointer to explore the point cloud';
   document.getElementById('close-dialog').setAttribute('aria-label', lang === 'zh' ? '关闭引用' : 'Close citation');
+  document.querySelector('.court').setAttribute('aria-label', lang === 'zh' ? '让篮球弹跳' : 'Bounce the basketball');
   updateHeader();
 }
 languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));

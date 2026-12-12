@@ -99,7 +99,8 @@ header.scrolled, header.open {
 }
 .scrolled .masthead { height: 68px; }
 .logo { justify-self: start; display: grid; align-items: center; min-height: 44px; }
-.logo svg { display: block; width: 51px; height: 31px; }
+.logo svg { display: block; width: 50px; overflow: visible; }
+.logo circle { fill: var(--orange); }
 nav, .tools, .languages, #profile-links, .action, .hero-bottom,
 .explore, .modes, .modes button, .back { display: flex; align-items: center; }
 nav { gap: clamp(26px, 3vw, 52px); }
@@ -357,7 +358,13 @@ footer { background: #091622; color: white; padding-block: 56px 20px; }
   flex-wrap: wrap;
   gap: 16px;
 }
-.footer-main { padding-bottom: 32px; border-bottom: 1px solid #ffffff29; }
+.footer-main {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(12px, 5vw, 88px);
+  border-bottom: 1px solid #ffffff29;
+}
+.contact-copy { padding-bottom: 32px; }
 #contact {
   display: inline-flex;
   align-items: center;
@@ -379,6 +386,39 @@ footer { background: #091622; color: white; padding-block: 56px 20px; }
 }
 .contact-links span { color: #748699; }
 .contact-links a { padding-block: 10px; }
+
+/* The divider acts as the floor. Only the seams spin so the lighting stays fixed. */
+.court {
+  position: relative;
+  align-self: stretch;
+  justify-self: end;
+  width: min(100%, 520px);
+  color: var(--orange);
+  touch-action: manipulation;
+  user-select: none;
+}
+.trajectory { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+.basketball, .ball-shadow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(100%, clamp(42px, 4.2vw, 58px));
+}
+.basketball {
+  display: block;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 10px rgb(255 153 93 / 12%));
+  transition: filter .25s;
+}
+.panels { transform: rotate(-28deg); }
+.ball-shadow {
+  height: 6px;
+  bottom: -3px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ff995d88, transparent 70%);
+}
+.court:is(:hover, :focus-visible) .basketball { filter: drop-shadow(0 0 14px rgb(255 153 93 / 40%)); }
+.court:disabled { cursor: default; }
 .back { min-height: 44px; font-size: 14px; gap: 10px; }
 .back svg { transform: rotate(180deg); }
 .credit { font-size: 13px; color: #bdc9d4; padding-top: 16px; }
@@ -481,7 +521,7 @@ pre {
   h4 { font-size: 17px; }
   .dates { font-size: 13px; }
   footer { padding-top: 40px; }
-  .footer-main { padding-bottom: 22px; }
+  .contact-copy { padding-bottom: 22px; }
   .back { font-size: 12px; gap: 6px; }
   .credit { font-size: 12px; gap: 10px; }
 }
@@ -518,6 +558,7 @@ pre {
   .modes { gap: 13px; }
   .modes button { gap: 4px; }
   .modes .icon { width: 14px; height: 14px; }
+  #contact { font-size: 31px; }
 }
 @media (min-aspect-ratio: 1/1) and (min-width: 520px) and (max-height: 590px) {
   .hero { min-height: max(320px, 100svh); padding-block: 72px; }
@@ -533,6 +574,19 @@ pre {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .logo g { animation: land .95s ease-out; }
+  .logo:is(:hover, :focus-visible) circle { animation: dribble .7s ease-out; }
+  @keyframes land {
+    0% { transform: translateY(-16px); animation-timing-function: ease-in; }
+    40%, 76%, 100% { transform: none; }
+    58% { transform: translateY(-6px); animation-timing-function: ease-in; }
+    88% { transform: translateY(-2px); animation-timing-function: ease-in; }
+  }
+  @keyframes dribble {
+    0%, 64%, 100% { transform: none; }
+    32% { transform: translateY(-13px); animation-timing-function: ease-in; }
+    82% { transform: translateY(-3px); animation-timing-function: ease-in; }
+  }
   .scene { animation: settle 4.5s cubic-bezier(.2,.6,.2,1) both; }
   .introduction { animation: appear .8s ease-out both; }
   @keyframes settle {
