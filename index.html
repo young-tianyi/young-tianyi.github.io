@@ -42,9 +42,9 @@
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261212">
+<link rel="stylesheet" href="style.css?v=20261212b">
 <script src="profile.js?v=20261212" defer></script>
-<script src="main.js?v=20261212" defer></script>
+<script src="main.js?v=20261212b" defer></script>
 <script src="scene.js?v=20261212" defer></script>
 </head>
 <body>
@@ -294,12 +294,19 @@
 <footer>
   <div class="content">
     <div class="footer-main">
-      <a id="contact" href="mailto:3662748738@bupt.edu.cn">3662748738@bupt.edu.cn</a>
-      <a class="back" href="#home"><span data-en="Back to top" data-zh="返回顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a id="contact" href="mailto:3662748738@bupt.edu.cn">
+        <span data-en="Get in touch" data-zh="联系我">Get in touch</span>
+        <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <div class="contact-links">
+        <a id="footer-email" href="mailto:3662748738@bupt.edu.cn" data-en="Email" data-zh="邮箱">Email</a>
+        <span aria-hidden="true">/</span>
+        <a id="footer-github" href="https://github.com/young-tianyi" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
     <div class="credit">
-      <span data-en="Updated December 12, 2026" data-zh="更新于 2026 年 12 月 12 日">Updated December 12, 2026</span>
-      <span><span data-en="Original template by " data-zh="原模板作者 ">Original template by </span><a href="https://github.com/jonbarron/jonbarron_website" target="_blank" rel="noopener noreferrer">Jon Barron</a></span>
+      <span>© 2026 <span id="copyright-name">Tianyi Yang</span></span>
+      <a class="back" href="#home"><span data-en="Back to top" data-zh="返回顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </div>
 </footer>

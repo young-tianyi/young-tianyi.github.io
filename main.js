@@ -4,13 +4,23 @@ const heading = document.getElementById('name');
 heading.textContent = [profile.name, profile.chineseName].filter(Boolean).join(' / ');
 
 const links = document.getElementById('profile-links');
-const contact = document.getElementById('contact');
-contact.hidden = !profile.email;
-contact.textContent = profile.email;
-contact.href = 'mailto:' + profile.email;
+const emailUrl = profile.email && 'mailto:' + profile.email;
+document.getElementById('copyright-name').textContent = profile.name;
+document.querySelector('.footer-main').hidden = !emailUrl && !profile.github;
+document.querySelector('.contact-links span').hidden = !emailUrl || !profile.github;
+for (const [id, url] of [
+  ['contact', emailUrl || profile.github],
+  ['footer-email', emailUrl],
+  ['footer-github', profile.github],
+]) {
+  const link = document.getElementById(id);
+  link.hidden = !url;
+  if (url) link.href = url;
+}
+
 links.replaceChildren();
 for (const [label, url, icon] of [
-  ['Email', profile.email && contact.href, 'mail'],
+  ['Email', emailUrl, 'mail'],
   ['GitHub', profile.github, 'github'],
   ['Scholar', profile.scholar, 'external'],
   ['CV', profile.cv, 'external'],
