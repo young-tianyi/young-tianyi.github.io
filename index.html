@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" data-site-version="20261101-intern8">
+<html lang="en" data-site-version="20261212-horizon">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,125 +41,279 @@
 }
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" type="text/css" href="style.css?v=20261101-owlgen7">
-<script src="profile.js?v=20261101-portrait-selected" defer></script><script src="main.js?v=20261202-search" defer></script>
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261212">
+<script src="profile.js?v=20261212" defer></script>
+<script src="main.js?v=20261212" defer></script>
+<script src="scene.js?v=20261212" defer></script>
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#about" class="skip" data-en="Skip to biography" data-zh="跳到个人简介">Skip to biography</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 60 34">
+    <path fill="currentColor" d="M4 2H30L33.5 9H22L15.5 32H7L13.5 9H2ZM31 2H40L44 12L53 2H60L46.5 19L43 32H34.5L38 19Z"/>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 24 24">
+    <rect x="2.25" y="4.5" width="19.5" height="15" rx="3"/>
+    <path d="m3 6 7.5 6a2.4 2.4 0 0 0 3 0L21 6"/>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.73 1.26 3.4.96.1-.75.4-1.26.73-1.55-2.57-.3-5.28-1.29-5.28-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.13 11.13 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M12 2v19m-7-7 7 7 7-7"/>
+  </symbol>
+  <symbol id="external" viewBox="0 0 24 24">
+    <path d="M5 19 19 5M6 5h13v13"/>
+  </symbol>
+</svg>
+<header id="header">
+  <div class="wide masthead">
+    <a class="logo" href="#home" aria-label="Tianyi Yang"><svg aria-hidden="true"><use href="#mark"/></svg></a>
+    <div class="tools">
+      <div class="languages" role="group" aria-label="Language / 语言">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+      <button id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    </div>
+    <nav id="navigation" aria-label="Main">
+      <a href="#home" data-en="Home" data-zh="首页" aria-current="location">Home</a>
+      <a href="#about" data-en="About" data-zh="关于我">About</a>
+      <a href="#news" data-en="News" data-zh="动态">News</a>
+      <a href="#publications" data-en="Publications" data-zh="论文">Publications</a>
+      <a href="#experience" data-en="Experience" data-zh="经历">Experience</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
-<table class="page" role="presentation" style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-<tr style="padding:0px"><td style="padding:0px">
-<table class="intro" role="presentation" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-<tr style="padding:0px">
-<td class="intro-copy" style="padding:2.5%;width:63%;vertical-align:middle">
-<h1 class="name" id="name" style="text-align:center">Tianyi Yang</h1>
-<div id="bio"><p>I am a final-year undergraduate in Internet of Things Engineering at the International School, <a href="https://www.bupt.edu.cn/" target="_blank" rel="noopener noreferrer">Beijing University of Posts and Telecommunications</a>, expecting to graduate in 2027. I will join the Wangxuan Institute of Computer Technology, <a href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer">Peking University</a>, as a master's student in 2027, advised by <a href="https://wenzhengchen.github.io/" target="_blank" rel="noopener noreferrer">Prof. Wenzheng Chen</a>. I currently conduct research at VCL Lab and previously worked with <a href="https://zhipengzhang.cn/" target="_blank" rel="noopener noreferrer">Prof. Zhipeng Zhang</a> at AutoLab. My industry experience includes DiDi Voyager and DepthCore.</p><p>My research interests lie in <strong>3D vision and embodied intelligence</strong>. I am currently interested in two directions: (1) <strong>coding agents for embodied tasks and 3D environments</strong>; and (2) <strong>3D perception for embodied intelligence</strong>.</p></div>
-<p style="text-align:center"><span id="profile-links"><a href="mailto:3662748738@bupt.edu.cn">Email</a> &nbsp;/&nbsp; <a href="https://github.com/young-tianyi">GitHub</a></span> &nbsp;/&nbsp; <span class="languages" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button> / <button type="button" data-lang="zh" aria-pressed="false">中文</button></span></p>
-</td>
-<td class="photo-cell" style="padding:2.5%;width:37%;max-width:37%"><div id="portrait" class="portrait" aria-label="Tianyi Yang illustrated portrait" style="width:100%;max-width:256px;max-height:256px;overflow:hidden;border-radius:50%"><img src="portrait-selected.png" alt="Colored illustration of Tianyi Yang wearing glasses and a red T-shirt, giving a thumbs-up" width="256" height="256" style="display:block;width:100%;max-width:256px;height:auto;max-height:256px;object-fit:contain;border-radius:50%"></div></td>
-</tr></tbody></table>
-<section id="news" aria-labelledby="news-title" style="box-sizing:border-box;max-width:calc(100vw - 16px);padding:16px">
-<h2 id="news-title" data-en="News" data-zh="最新动态">News</h2>
-<ul style="margin:8px 0 0;padding-left:20px;line-height:1.6">
-<li><strong><time datetime="2026-11" data-en="Nov. 2026" data-zh="2026.11">Nov. 2026</time></strong> · <span data-en="Two papers were accepted to AAAI 2027." data-zh="两篇论文被 AAAI 2027 录用。">Two papers were accepted to AAAI 2027.</span></li>
-<li><strong><time datetime="2026-07" data-en="Jul. 2026" data-zh="2026.07">Jul. 2026</time></strong> · <span data-en="One paper was accepted to ACM MM 2026." data-zh="一篇论文被 ACM MM 2026 录用。">One paper was accepted to ACM MM 2026.</span></li>
-<li><strong><time datetime="2026-06" data-en="Jun. 2026" data-zh="2026.06">Jun. 2026</time></strong> · <span data-en="One paper was accepted to Interspeech 2026." data-zh="一篇论文被 Interspeech 2026 录用。">One paper was accepted to Interspeech 2026.</span></li>
-<li><strong><time datetime="2026-04" data-en="Apr. 2026" data-zh="2026.04">Apr. 2026</time></strong> · <span data-en="One paper was accepted to RSS 2026." data-zh="一篇论文被 RSS 2026 录用。">One paper was accepted to RSS 2026.</span></li>
-<li><strong><time datetime="2026-01" data-en="Jan. 2026" data-zh="2026.01">Jan. 2026</time></strong> · <span data-en="One paper was accepted to ICASSP 2026." data-zh="一篇论文被 ICASSP 2026 录用。">One paper was accepted to ICASSP 2026.</span></li>
-</ul>
-</section>
-<table role="presentation" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
-<td style="padding:16px;width:100%;vertical-align:middle">
-<h2 id="research-title" data-en="Selected Publications and Manuscripts" data-zh="精选论文与研究手稿">Selected Publications and Manuscripts</h2>
-<p style="margin:0"><small>* Equal contribution, † Corresponding author</small></p>
-</td></tr></tbody></table>
-<table class="publications" aria-label="Research papers" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-<tr bgcolor="#ffffd0">
-<td class="paper-media" style="padding:16px;width:20%;vertical-align:middle"><a href="https://github.com/AutoLab-SAI-SJTU/OmniNavBench" target="_blank" rel="noopener noreferrer" aria-label="OmniNavBench repository"><div class="one"><img src="omninav-teaser.webp" alt="OmniNavBench paper teaser: navigation tasks, robot embodiments, simulation environments, and human demonstrations" width="160" height="160" style="object-fit:contain"></div></a></td>
-<td class="paper-text" style="padding:8px;width:80%;vertical-align:middle">
-<a href="https://www.roboticsproceedings.org/rss22/p132.html" target="_blank" rel="noopener noreferrer"><span class="papertitle">Beyond Isolation: A Unified Benchmark for General-Purpose Navigation</span></a><br>
-Samson Sun<sup>*</sup>, <strong>Tianyi Yang<sup>*</sup></strong>, Tengyue Wang<sup>*</sup>, Yikai Xue<sup>*</sup>, Zhengjie Xu<sup>*</sup>, Lingming Zhang, Qichen Zhang, Chao Liang, Zhipeng Zhang<sup>†</sup><br>
-<em>RSS</em>, 2026<br>
-<a href="https://arxiv.org/abs/2605.09441" target="_blank" rel="noopener noreferrer">arXiv</a> / <a href="https://arxiv.org/pdf/2605.09441" target="_blank" rel="noopener noreferrer">paper</a> / <a href="https://huggingface.co/spaces/Sun-Season/omni-nav-bench" target="_blank" rel="noopener noreferrer">project page</a> / <a class="code-link" data-github-repo="AutoLab-SAI-SJTU/OmniNavBench" href="https://github.com/AutoLab-SAI-SJTU/OmniNavBench" target="_blank" rel="noopener noreferrer">code <span class="github-stars" data-count="110" data-updated-at="1795935074939" aria-label="110 GitHub stars">★ 110</span></a> / <a href="https://huggingface.co/datasets/AutoLab-SJTU/OmniNavBench" target="_blank" rel="noopener noreferrer">data</a> / <a href="https://sun-season-omni-nav-bench.static.hf.space/index.html#leaderboard" target="_blank" rel="noopener noreferrer">leaderboard</a> / <button class="bib-button" data-bib="omninavbench">bibtex</button>
-<p class="paper-summary" data-en="A unified benchmark for compositional navigation across six task families and three robot embodiments, with human-teleoperated reference trajectories." data-zh="面向通用导航的统一基准，覆盖六类导航任务和三种机器人形态，并以人工遥操作轨迹作为参考。">A unified benchmark for compositional navigation across six task families and three robot embodiments, with human-teleoperated reference trajectories.</p>
-<p class="paper-press" style="margin:0"><span data-en="Media coverage: " data-zh="媒体报道：">Media coverage: </span><a href="https://mp.weixin.qq.com/s/sbOFh1h6QGr4vHiiEx3c2w" target="_blank" rel="noopener noreferrer" data-en="Heart of Embodied AI" data-zh="具身智能之心">Heart of Embodied AI</a></p>
-</td></tr>
-<tr>
-<td class="paper-media" style="padding:16px;width:20%;vertical-align:middle"><a href="https://arxiv.org/abs/2610.15112" target="_blank" rel="noopener noreferrer" aria-label="Read Drive3R"><div class="one"><img src="drive3r.webp" alt="Drive3R architecture for block-wise streaming 3D reconstruction" width="160" height="160" style="object-fit:contain" loading="lazy"></div></a></td>
-<td class="paper-text" style="padding:8px;width:80%;vertical-align:middle">
-<a href="https://arxiv.org/abs/2610.15112" target="_blank" rel="noopener noreferrer"><span class="papertitle">Drive3R: Block-wise Streaming Geometric Foundation Models for Autonomous Driving</span></a><br>
-<strong>Tianyi Yang</strong>, Haojun Yang, Jipeng Xiao, Xuesong Chen, Shaoshuai Shi, Li Jiang, Zhipeng Zhang<sup>†</sup><br>
-<em>arXiv</em>, 2026<br>
-<a href="https://arxiv.org/abs/2610.15112" target="_blank" rel="noopener noreferrer">arXiv</a> / <a href="https://arxiv.org/pdf/2610.15112" target="_blank" rel="noopener noreferrer">paper</a> / <a href="https://silence-ai423.github.io/Drive3R/" target="_blank" rel="noopener noreferrer">project page</a> / <a class="code-link" data-github-repo="AutoLab-SAI-SJTU/Drive3R" href="https://github.com/AutoLab-SAI-SJTU/Drive3R" target="_blank" rel="noopener noreferrer">code <span class="github-stars" data-count="29" data-updated-at="1795935074939" aria-label="29 GitHub stars">★ 29</span></a> / <a href="https://huggingface.co/Young857/Drive3R" target="_blank" rel="noopener noreferrer">model</a> / <button class="bib-button" data-bib="drive3r">bibtex</button>
-<p class="paper-summary" data-en="Block-wise streaming 3D reconstruction for long driving sequences, combining local bidirectional context with confidence-aware re-anchoring to reduce drift." data-zh="面向长序列驾驶场景的分块流式三维重建，结合块内双向上下文与置信度感知重锚定，缓解长时序漂移。">Block-wise streaming 3D reconstruction for long driving sequences, combining local bidirectional context with confidence-aware re-anchoring to reduce drift.</p>
-<p class="paper-press" style="margin:0"><span data-en="Media coverage: " data-zh="媒体报道：">Media coverage: </span><a href="https://mp.weixin.qq.com/s/BOw9YUZUfe_eVj4U1hCA9g" target="_blank" rel="noopener noreferrer" data-en="Heart of Physical AI" data-zh="物理AI之心">Heart of Physical AI</a></p>
-</td></tr>
-<tr>
-<td class="paper-media" style="padding:16px;width:20%;vertical-align:middle"><a href="https://arxiv.org/abs/2610.17610" target="_blank" rel="noopener noreferrer" aria-label="Read OpenDepth"><div class="one"><img src="opendepth.webp" alt="OpenDepth comparison of depth estimates under darkness, rain, snow and motion blur" width="160" height="160" style="object-fit:contain" loading="lazy"></div></a></td>
-<td class="paper-text" style="padding:8px;width:80%;vertical-align:middle">
-<a href="https://arxiv.org/abs/2610.17610" target="_blank" rel="noopener noreferrer"><span class="papertitle">OpenDepth: Repurposing Image Editing Priors for Robust Open-World Monocular Depth Estimation</span></a><br>
-Mengke Zhang, <strong>Tianyi Yang</strong>, Xinzhuo Li, Anlong Ming<sup>†</sup><br>
-<em>ACM Multimedia</em>, 2026<br>
-<a href="https://arxiv.org/abs/2610.17610" target="_blank" rel="noopener noreferrer">arXiv</a> / <a href="https://arxiv.org/pdf/2610.17610" target="_blank" rel="noopener noreferrer">paper</a> / <a class="code-link" data-github-repo="zmkshakespar/OpenDepth" href="https://github.com/zmkshakespar/OpenDepth" target="_blank" rel="noopener noreferrer">code <span class="github-stars" data-count="20" data-updated-at="1795935074939" aria-label="20 GitHub stars">★ 20</span></a> / <button class="bib-button" data-bib="opendepth">bibtex</button>
-<p class="paper-summary" data-en="Using structure-preserving image editing priors to recover depth under challenging appearance shifts, including adverse weather and illumination." data-zh="利用保留结构的图像编辑先验，在恶劣天气、光照变化等开放世界外观扰动下恢复稳健的深度信息。">Using structure-preserving image editing priors to recover depth under challenging appearance shifts, including adverse weather and illumination.</p>
-</td></tr>
-</tbody></table>
-<table id="education" class="background-table" role="presentation" style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:auto"><tbody>
-<tr><td colspan="3" style="padding:24px 16px 8px"><h2 data-en="Education" data-zh="教育经历">Education</h2></td></tr>
-<tr>
-<td class="org-logo-cell"><a href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-logo " src="pku-logo.png" alt="Peking University logo" width="76" height="76" loading="lazy"></a></td>
-<td class="entry-copy" style="padding:12px 16px;vertical-align:top">
-<strong data-en="Peking University" data-zh="北京大学">Peking University</strong><br>
-<span data-en="Wangxuan Institute of Computer Technology" data-zh="王选计算技术研究所">Wangxuan Institute of Computer Technology</span><br>
-<span class="masters-advisor"><span data-en="Master's student, advised by " data-zh="硕士研究生，导师：">Master's student, advised by </span><a href="https://wenzhengchen.github.io/" target="_blank" rel="noopener noreferrer" data-en="Prof. Wenzheng Chen" data-zh="Wenzheng Chen">Prof. Wenzheng Chen</a></span>
-</td><td class="entry-date" style="padding:12px 16px;vertical-align:top;text-align:right;white-space:nowrap"><span data-en="Incoming" data-zh="待入学">Incoming</span></td>
-</tr>
-<tr><td class="org-logo-cell"><a href="https://www.bupt.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-logo bupt-seal" src="bupt-seal.png" alt="BUPT logo" width="76" height="76" loading="lazy"></a></td><td class="entry-copy" style="padding:12px 16px;vertical-align:top">
-<strong data-en="Beijing University of Posts and Telecommunications" data-zh="北京邮电大学">Beijing University of Posts and Telecommunications</strong><br>
-<span data-en="International School" data-zh="国际学院">International School</span><br>
-<span class="degree-rank" data-en="B.Eng. in Internet of Things Engineering · Rank 1/178" data-zh="工学学士（物联网工程） · 专业排名 1/178">B.Eng. in Internet of Things Engineering · Rank 1/178</span><br>
-<span data-en="National Scholarship, 2023–2024 and 2024–2025" data-zh="国家奖学金：2023–2024、2024–2025 学年">National Scholarship, 2023–2024 and 2024–2025</span>
-</td><td class="entry-date" style="padding:12px 16px;vertical-align:top;text-align:right;white-space:nowrap"><span data-en="2023–2027 (expected)" data-zh="2023–2027（预计）">2023–2027 (expected)</span></td></tr>
-</tbody></table>
-<table id="research-experience" class="background-table" role="presentation" style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:auto"><tbody>
-<tr><td colspan="3" style="padding:24px 16px 8px"><h2 data-en="Research Experience" data-zh="研究经历">Research Experience</h2></td></tr>
-<tr>
-<td class="org-logo-cell"><a href="http://vcl.pku.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-logo vcl-mark" src="vcl-logo.webp" alt="VCL Lab logo" width="76" height="76" loading="lazy"></a></td>
-<td class="entry-copy" style="padding:12px 16px;vertical-align:top"><strong>VCL Lab</strong><br>
-<span data-en="Peking University" data-zh="北京大学">Peking University</span><br>
-<span data-en="Advisor: " data-zh="指导教师：">Advisor: </span><a href="https://wenzhengchen.github.io/" target="_blank" rel="noopener noreferrer" data-en="Prof. Wenzheng Chen" data-zh="Wenzheng Chen 教授">Prof. Wenzheng Chen</a>
-</td><td class="entry-date" style="padding:12px 16px;vertical-align:top;text-align:right;white-space:nowrap"><span data-en="May 2026 – Present" data-zh="2026.05 – 至今">May 2026 – Present</span></td>
-</tr>
-<tr>
-<td class="org-logo-cell"><a href="https://github.com/AutoLab-SAI-SJTU" target="_blank" rel="noopener noreferrer"><img class="org-logo autolab-mark" src="autolab-logo-transparent.png" alt="AutoLab logo" width="76" height="76" loading="lazy"></a></td>
-<td class="entry-copy" style="padding:12px 16px;vertical-align:top"><strong>AutoLab</strong><br>
-<span data-en="Shanghai Jiao Tong University" data-zh="上海交通大学">Shanghai Jiao Tong University</span><br>
-<span data-en="Advisor: " data-zh="指导教师：">Advisor: </span><a href="https://zhipengzhang.cn/" target="_blank" rel="noopener noreferrer" data-en="Prof. Zhipeng Zhang" data-zh="Zhipeng Zhang 教授">Prof. Zhipeng Zhang</a>
-</td><td class="entry-date" style="padding:12px 16px;vertical-align:top;text-align:right;white-space:nowrap"><span data-en="Oct. 2025 – May 2026" data-zh="2025.10 – 2026.05">Oct. 2025 – May 2026</span></td>
-</tr>
-</tbody></table>
-<table id="internships" class="background-table" role="presentation" style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:auto"><tbody>
-<tr><td colspan="3" style="padding:24px 16px 8px"><h2 data-en="Internship Experience" data-zh="实习经历">Internship Experience</h2></td></tr>
-<tr>
-<td class="org-logo-cell"><img class="org-logo depthcore-mark" src="depthcore-generated.png" alt="DepthCore logo" width="76" height="76" loading="lazy"></td>
-<td class="entry-copy" style="padding:12px 16px;vertical-align:top"><strong><span data-en="DepthCore" data-zh="深度核芯">DepthCore</span></strong><br>
-<span data-en="Big Data Algorithm Intern" data-zh="大数据算法实习生">Big Data Algorithm Intern</span><br>
-<span data-en="Mentor: " data-zh="导师：">Mentor: </span><a href="https://wenzhengchen.github.io/" target="_blank" rel="noopener noreferrer">Prof. Wenzheng Chen</a>
-</td><td class="entry-date" style="padding:12px 16px;vertical-align:top;text-align:right;white-space:nowrap"><span data-en="Oct. 2026 – Present" data-zh="2026.10 – 至今">Oct. 2026 – Present</span></td>
-</tr>
-<tr>
-<td class="org-logo-cell"><img class="org-logo didi-mark" src="didi-logo.svg" alt="DiDi Voyager logo" width="76" height="76" loading="lazy"></td>
-<td class="entry-copy" style="padding:12px 16px;vertical-align:top"><strong>DiDi Voyager</strong><br>
-<span data-en="Technology / Big Data R&amp;D Intern" data-zh="技术/大数据研发实习生">Technology / Big Data R&amp;D Intern</span><br>
-<span data-en="Mentors: " data-zh="导师：">Mentors: </span><a href="https://scholar.google.com/citations?user=DC9wzBgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Dr. Shaoshuai Shi</a> and <a href="https://scholar.google.com/citations?user=_XZonAsAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Dr. Xuesong Chen</a>
-</td><td class="entry-date" style="padding:12px 16px;vertical-align:top;text-align:right;white-space:nowrap"><span data-en="Mar. 2026 – Aug. 2026" data-zh="2026.03 – 2026.08">Mar. 2026 – Aug. 2026</span></td>
-</tr>
-</tbody></table>
-<table role="presentation" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin:auto"><tbody><tr><td style="padding:16px">
-<p style="text-align:right;font-size:12px"><span data-en="Last updated: Nov. 1, 2026" data-zh="最后更新：2026 年 11 月 1 日">Last updated: Nov. 1, 2026</span><br>Template from <a style="font-size:12px" href="https://github.com/jonbarron/jonbarron_website" target="_blank" rel="noopener noreferrer">Jon Barron</a>.</p>
-</td></tr></tbody></table>
-</td></tr></tbody></table>
-</main>
-<dialog id="citation-dialog" aria-labelledby="citation-title"><div class="dialog-head"><h2 id="citation-title">BibTeX</h2><button id="close-dialog" aria-label="Close citation">×</button></div><pre><code id="citation-text"></code></pre><div class="dialog-bottom"><span id="copy-status" role="status"></span><button id="copy-citation" class="copy" data-en="Copy citation" data-zh="复制引用">Copy citation</button></div></dialog>
+  <section id="home" class="hero" aria-labelledby="name">
+    <div class="scene" aria-hidden="true">
+      <img id="landscape" src="assets/horizon.webp" width="1672" height="941" alt="" fetchpriority="high">
+      <canvas id="visualization"></canvas>
+    </div>
+    <div class="wide introduction">
+      <h1 id="name">Tianyi Yang</h1>
+      <p id="interests">3D Vision · Embodied Intelligence · Coding Agents</p>
+      <div id="profile-links">
+        <a class="action primary" href="mailto:3662748738@bupt.edu.cn">
+          <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-en="Email" data-zh="邮箱">Email</span>
+        </a>
+        <a class="action" href="https://github.com/young-tianyi" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub
+        </a>
+      </div>
+    </div>
+    <div class="wide hero-bottom">
+      <a class="explore" href="#about" aria-label="Scroll to explore">
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        <span data-en="Scroll to explore" data-zh="向下探索">Scroll to explore</span>
+      </a>
+      <div class="modes" role="group" aria-label="Scene views" hidden>
+        <button type="button" data-view="scene" aria-pressed="true">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>
+          <span data-en="Scene" data-zh="原图">Scene</span>
+        </button>
+        <button type="button" data-view="depth" title="Estimated relative depth" aria-pressed="false">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          <span data-en="Depth" data-zh="深度图">Depth</span>
+        </button>
+        <button type="button" data-view="points" title="Move the pointer to explore the point cloud" aria-pressed="false">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width:3"><path d="M12 2h0M6 5h0m12 0h0M2 10h0m10-2h0m10 2h0M6 14h0m12 0h0M2 18h0m10-1h0m10 1h0M12 22h0"/></svg>
+          <span data-en="Point cloud" data-zh="点云">Point cloud</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
-</body></html>
+  <div class="content">
+
+    <section id="about" aria-labelledby="about-title">
+      <div id="portrait">
+        <img src="assets/portrait.webp" alt="Tianyi Yang" width="256" height="256" loading="lazy">
+      </div>
+      <div>
+        <h2 id="about-title" data-en="About me" data-zh="关于我">About me</h2>
+        <div id="bio">
+          <p>I am a final-year undergraduate in Internet of Things Engineering at the International School, <a href="https://www.bupt.edu.cn/" rel="noopener noreferrer" target="_blank">Beijing University of Posts and Telecommunications</a>, expecting to graduate in 2027. I will join the Wangxuan Institute of Computer Technology, <a href="https://www.pku.edu.cn/" rel="noopener noreferrer" target="_blank">Peking University</a>, as a master's student in 2027, advised by <a href="https://wenzhengchen.github.io/" rel="noopener noreferrer" target="_blank">Prof. Wenzheng Chen</a>. I currently conduct research at VCL Lab and previously worked with <a href="https://zhipengzhang.cn/" rel="noopener noreferrer" target="_blank">Prof. Zhipeng Zhang</a> at AutoLab. My industry experience includes DiDi Voyager and DepthCore.</p>
+          <p>My research interests lie in <strong>3D vision and embodied intelligence</strong>. I am currently interested in two directions: (1) <strong>coding agents for embodied tasks and 3D environments</strong>; and (2) <strong>3D perception for embodied intelligence</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" aria-labelledby="news-title">
+      <h2 id="news-title" data-en="News" data-zh="最新动态">News</h2>
+      <ul>
+        <li><time data-en="Nov. 2026" data-zh="2026.11" datetime="2026-11">Nov. 2026</time><span data-en="Two papers were accepted to AAAI 2027." data-zh="两篇论文被 AAAI 2027 录用。">Two papers were accepted to AAAI 2027.</span></li>
+        <li><time data-en="Jul. 2026" data-zh="2026.07" datetime="2026-07">Jul. 2026</time><span data-en="One paper was accepted to ACM MM 2026." data-zh="一篇论文被 ACM MM 2026 录用。">One paper was accepted to ACM MM 2026.</span></li>
+        <li><time data-en="Jun. 2026" data-zh="2026.06" datetime="2026-06">Jun. 2026</time><span data-en="One paper was accepted to Interspeech 2026." data-zh="一篇论文被 Interspeech 2026 录用。">One paper was accepted to Interspeech 2026.</span></li>
+        <li><time data-en="Apr. 2026" data-zh="2026.04" datetime="2026-04">Apr. 2026</time><span data-en="One paper was accepted to RSS 2026." data-zh="一篇论文被 RSS 2026 录用。">One paper was accepted to RSS 2026.</span></li>
+        <li><time data-en="Jan. 2026" data-zh="2026.01" datetime="2026-01">Jan. 2026</time><span data-en="One paper was accepted to ICASSP 2026." data-zh="一篇论文被 ICASSP 2026 录用。">One paper was accepted to ICASSP 2026.</span></li>
+      </ul>
+    </section>
+
+    <section id="publications" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title" data-en="Selected publications" data-zh="精选论文与手稿">Selected publications</h2>
+        <small data-en="* Equal contribution　† Corresponding author" data-zh="* 共同贡献　† 通讯作者">* Equal contribution　† Corresponding author</small>
+      </div>
+
+      <article class="publication" id="omninavbench">
+        <a aria-label="OmniNavBench repository" class="figure" href="https://github.com/AutoLab-SAI-SJTU/OmniNavBench" rel="noopener noreferrer" target="_blank"><img alt="OmniNavBench paper teaser: navigation tasks, robot embodiments, simulation environments, and human demonstrations" height="448" loading="lazy" src="omninav-teaser.webp" width="925"/></a>
+        <div class="paper">
+          <div class="venue">RSS 2026</div>
+          <h3><a href="https://www.roboticsproceedings.org/rss22/p132.html" rel="noopener noreferrer" target="_blank"><span class="papertitle">Beyond Isolation: A Unified Benchmark for General-Purpose Navigation</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
+          <p class="authors">Samson Sun<sup>*</sup>, <strong>Tianyi Yang<sup>*</sup></strong>, Tengyue Wang<sup>*</sup>, Yikai Xue<sup>*</sup>, Zhengjie Xu<sup>*</sup>, Lingming Zhang, Qichen Zhang, Chao Liang, Zhipeng Zhang<sup>†</sup></p>
+          <p class="paper-summary" data-en="A unified benchmark for compositional navigation across six task families and three robot embodiments, with human-teleoperated reference trajectories." data-zh="面向通用导航的统一基准，覆盖六类导航任务和三种机器人形态，并以人工遥操作轨迹作为参考。">A unified benchmark for compositional navigation across six task families and three robot embodiments, with human-teleoperated reference trajectories.</p>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2605.09441" rel="noopener noreferrer" target="_blank">arXiv</a>
+            <a href="https://arxiv.org/pdf/2605.09441" rel="noopener noreferrer" target="_blank"><span data-en="PDF" data-zh="全文">PDF</span></a>
+            <a href="https://huggingface.co/spaces/Sun-Season/omni-nav-bench" rel="noopener noreferrer" target="_blank"><span data-en="Project" data-zh="项目主页">Project</span></a>
+            <a class="code-link" data-github-repo="AutoLab-SAI-SJTU/OmniNavBench" href="https://github.com/AutoLab-SAI-SJTU/OmniNavBench" rel="noopener noreferrer" target="_blank"><span data-en="Code" data-zh="代码">Code</span><span aria-label="110 GitHub stars" class="github-stars" data-count="110" data-updated-at="1795935074939">★ 110</span></a>
+            <a href="https://huggingface.co/datasets/AutoLab-SJTU/OmniNavBench" rel="noopener noreferrer" target="_blank"><span data-en="Dataset" data-zh="数据集">Dataset</span></a>
+            <a href="https://sun-season-omni-nav-bench.static.hf.space/index.html#leaderboard" rel="noopener noreferrer" target="_blank"><span data-en="Leaderboard" data-zh="排行榜">Leaderboard</span></a>
+            <button class="bib-button" data-bib="omninavbench">BibTeX</button>
+          </div>
+          <p class="paper-press"><span data-en="Media coverage: " data-zh="媒体报道：">Media coverage: </span><a data-en="Heart of Embodied AI" data-zh="具身智能之心" href="https://mp.weixin.qq.com/s/sbOFh1h6QGr4vHiiEx3c2w" rel="noopener noreferrer" target="_blank">Heart of Embodied AI</a></p>
+        </div>
+      </article>
+
+      <article class="publication" id="drive3r">
+        <a aria-label="Read Drive3R" class="figure" href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank"><img alt="Drive3R architecture for block-wise streaming 3D reconstruction" height="501" loading="lazy" src="drive3r.webp" width="1200"/></a>
+        <div class="paper">
+          <div class="venue">arXiv 2026</div>
+          <h3><a href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank"><span class="papertitle">Drive3R: Block-wise Streaming Geometric Foundation Models for Autonomous Driving</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
+          <p class="authors"><strong>Tianyi Yang</strong>, Haojun Yang, Jipeng Xiao, Xuesong Chen, Shaoshuai Shi, Li Jiang, Zhipeng Zhang<sup>†</sup></p>
+          <p class="paper-summary" data-en="Block-wise streaming 3D reconstruction for long driving sequences, combining local bidirectional context with confidence-aware re-anchoring to reduce drift." data-zh="面向长序列驾驶场景的分块流式三维重建，结合块内双向上下文与置信度感知重锚定，缓解长时序漂移。">Block-wise streaming 3D reconstruction for long driving sequences, combining local bidirectional context with confidence-aware re-anchoring to reduce drift.</p>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank">arXiv</a>
+            <a href="https://arxiv.org/pdf/2610.15112" rel="noopener noreferrer" target="_blank"><span data-en="PDF" data-zh="全文">PDF</span></a>
+            <a href="https://silence-ai423.github.io/Drive3R/" rel="noopener noreferrer" target="_blank"><span data-en="Project" data-zh="项目主页">Project</span></a>
+            <a class="code-link" data-github-repo="AutoLab-SAI-SJTU/Drive3R" href="https://github.com/AutoLab-SAI-SJTU/Drive3R" rel="noopener noreferrer" target="_blank"><span data-en="Code" data-zh="代码">Code</span><span aria-label="29 GitHub stars" class="github-stars" data-count="29" data-updated-at="1795935074939">★ 29</span></a>
+            <a href="https://huggingface.co/Young857/Drive3R" rel="noopener noreferrer" target="_blank"><span data-en="Model" data-zh="模型">Model</span></a>
+            <button class="bib-button" data-bib="drive3r">BibTeX</button>
+          </div>
+          <p class="paper-press"><span data-en="Media coverage: " data-zh="媒体报道：">Media coverage: </span><a data-en="Heart of Physical AI" data-zh="物理AI之心" href="https://mp.weixin.qq.com/s/BOw9YUZUfe_eVj4U1hCA9g" rel="noopener noreferrer" target="_blank">Heart of Physical AI</a></p>
+        </div>
+      </article>
+
+      <article class="publication" id="opendepth">
+        <a aria-label="Read OpenDepth" class="figure" href="https://arxiv.org/abs/2610.17610" rel="noopener noreferrer" target="_blank"><img alt="OpenDepth comparison of depth estimates under darkness, rain, snow and motion blur" height="533" loading="lazy" src="opendepth.webp" width="1000"/></a>
+        <div class="paper">
+          <div class="venue">ACM Multimedia 2026</div>
+          <h3><a href="https://arxiv.org/abs/2610.17610" rel="noopener noreferrer" target="_blank"><span class="papertitle">OpenDepth: Repurposing Image Editing Priors for Robust Open-World Monocular Depth Estimation</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
+          <p class="authors">Mengke Zhang, <strong>Tianyi Yang</strong>, Xinzhuo Li, Anlong Ming<sup>†</sup></p>
+          <p class="paper-summary" data-en="Using structure-preserving image editing priors to recover depth under challenging appearance shifts, including adverse weather and illumination." data-zh="利用保留结构的图像编辑先验，在恶劣天气、光照变化等开放世界外观扰动下恢复稳健的深度信息。">Using structure-preserving image editing priors to recover depth under challenging appearance shifts, including adverse weather and illumination.</p>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2610.17610" rel="noopener noreferrer" target="_blank">arXiv</a>
+            <a href="https://arxiv.org/pdf/2610.17610" rel="noopener noreferrer" target="_blank"><span data-en="PDF" data-zh="全文">PDF</span></a>
+            <a class="code-link" data-github-repo="zmkshakespar/OpenDepth" href="https://github.com/zmkshakespar/OpenDepth" rel="noopener noreferrer" target="_blank"><span data-en="Code" data-zh="代码">Code</span><span aria-label="20 GitHub stars" class="github-stars" data-count="20" data-updated-at="1795935074939">★ 20</span></a>
+            <button class="bib-button" data-bib="opendepth">BibTeX</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" data-en="Experience" data-zh="个人经历">Experience</h2>
+      <section class="group" id="education" aria-labelledby="education-title">
+        <h3 data-en="Education" data-zh="教育经历" id="education-title">Education</h3>
+        <div>
+          <article class="entry">
+            <div class="emblem"><a href="https://www.pku.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="Peking University logo" class="org-logo" height="76" loading="lazy" src="pku-logo.png" width="76"/></a></div>
+            <div class="entry-copy">
+              <h4 data-en="Peking University" data-zh="北京大学">Peking University</h4>
+              <span data-en="Wangxuan Institute of Computer Technology" data-zh="王选计算技术研究所">Wangxuan Institute of Computer Technology</span><br>
+              <span class="masters-advisor"><span data-en="Master's student, advised by " data-zh="硕士研究生，导师：">Master's student, advised by </span><a data-en="Prof. Wenzheng Chen" data-zh="Wenzheng Chen" href="https://wenzhengchen.github.io/" rel="noopener noreferrer" target="_blank">Prof. Wenzheng Chen</a></span>
+            </div>
+            <div class="dates"><span data-en="Incoming" data-zh="待入学">Incoming</span></div>
+          </article>
+          <article class="entry">
+            <div class="emblem"><a href="https://www.bupt.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="BUPT logo" class="org-logo bupt-seal" height="76" loading="lazy" src="assets/bupt.webp" width="76"/></a></div>
+            <div class="entry-copy">
+              <h4 data-en="Beijing University of Posts and Telecommunications" data-zh="北京邮电大学">Beijing University of Posts and Telecommunications</h4>
+              <span data-en="International School" data-zh="国际学院">International School</span><br>
+              <span class="degree-rank" data-en="B.Eng. in Internet of Things Engineering · Rank 1/178" data-zh="工学学士（物联网工程） · 专业排名 1/178">B.Eng. in Internet of Things Engineering · Rank 1/178</span><br>
+              <span data-en="National Scholarship, 2023–2024 and 2024–2025" data-zh="国家奖学金：2023–2024、2024–2025 学年">National Scholarship, 2023–2024 and 2024–2025</span>
+            </div>
+            <div class="dates"><span data-en="2023–2027 (expected)" data-zh="2023–2027（预计）">2023–2027 (expected)</span></div>
+          </article>
+        </div>
+      </section>
+      <section class="group" id="research-experience" aria-labelledby="research-experience-title">
+        <h3 data-en="Research" data-zh="研究经历" id="research-experience-title">Research</h3>
+        <div>
+          <article class="entry">
+            <div class="emblem"><a href="http://vcl.pku.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="VCL Lab logo" class="org-logo vcl-mark" height="76" loading="lazy" src="vcl-logo.webp" width="76"/></a></div>
+            <div class="entry-copy">
+              <h4>VCL Lab</h4>
+              <span data-en="Peking University" data-zh="北京大学">Peking University</span><br>
+              <span data-en="Advisor: " data-zh="指导教师：">Advisor: </span><a data-en="Prof. Wenzheng Chen" data-zh="Wenzheng Chen 教授" href="https://wenzhengchen.github.io/" rel="noopener noreferrer" target="_blank">Prof. Wenzheng Chen</a>
+            </div>
+            <div class="dates"><span data-en="May 2026 – Present" data-zh="2026.05 – 至今">May 2026 – Present</span></div>
+          </article>
+          <article class="entry">
+            <div class="emblem"><a href="https://github.com/AutoLab-SAI-SJTU" rel="noopener noreferrer" target="_blank"><img alt="AutoLab logo" class="org-logo autolab-mark" height="76" loading="lazy" src="assets/autolab.webp" width="76"/></a></div>
+            <div class="entry-copy">
+              <h4>AutoLab</h4>
+              <span data-en="Shanghai Jiao Tong University" data-zh="上海交通大学">Shanghai Jiao Tong University</span><br>
+              <span data-en="Advisor: " data-zh="指导教师：">Advisor: </span><a data-en="Prof. Zhipeng Zhang" data-zh="Zhipeng Zhang 教授" href="https://zhipengzhang.cn/" rel="noopener noreferrer" target="_blank">Prof. Zhipeng Zhang</a>
+            </div>
+            <div class="dates"><span data-en="Oct. 2025 – May 2026" data-zh="2025.10 – 2026.05">Oct. 2025 – May 2026</span></div>
+          </article>
+        </div>
+      </section>
+      <section class="group" id="internships" aria-labelledby="internships-title">
+        <h3 data-en="Internships" data-zh="实习经历" id="internships-title">Internships</h3>
+        <div>
+          <article class="entry">
+            <div class="emblem"><img alt="DepthCore logo" class="org-logo depthcore-mark" height="76" loading="lazy" src="assets/depthcore.webp" width="76"/></div>
+            <div class="entry-copy">
+              <h4><span data-en="DepthCore" data-zh="深度核芯">DepthCore</span></h4>
+              <span data-en="Big Data Algorithm Intern" data-zh="大数据算法实习生">Big Data Algorithm Intern</span><br>
+              <span data-en="Mentor: " data-zh="导师：">Mentor: </span><a href="https://wenzhengchen.github.io/" rel="noopener noreferrer" target="_blank">Prof. Wenzheng Chen</a>
+            </div>
+            <div class="dates"><span data-en="Oct. 2026 – Present" data-zh="2026.10 – 至今">Oct. 2026 – Present</span></div>
+          </article>
+          <article class="entry">
+            <div class="emblem"><img alt="DiDi Voyager logo" class="org-logo didi-mark" height="76" loading="lazy" src="didi-logo.svg" width="76"/></div>
+            <div class="entry-copy">
+              <h4>DiDi Voyager</h4>
+              <span data-en="Technology / Big Data R&amp;D Intern" data-zh="技术/大数据研发实习生">Technology / Big Data R&amp;D Intern</span><br>
+              <span data-en="Mentors: " data-zh="导师：">Mentors: </span><a href="https://scholar.google.com/citations?user=DC9wzBgAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Dr. Shaoshuai Shi</a> <span data-en="and" data-zh="和">and</span> <a href="https://scholar.google.com/citations?user=_XZonAsAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Dr. Xuesong Chen</a>
+            </div>
+            <div class="dates"><span data-en="Mar. 2026 – Aug. 2026" data-zh="2026.03 – 2026.08">Mar. 2026 – Aug. 2026</span></div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="content">
+    <div class="footer-main">
+      <a id="contact" href="mailto:3662748738@bupt.edu.cn">3662748738@bupt.edu.cn</a>
+      <a class="back" href="#home"><span data-en="Back to top" data-zh="返回顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="credit">
+      <span data-en="Updated December 12, 2026" data-zh="更新于 2026 年 12 月 12 日">Updated December 12, 2026</span>
+      <span><span data-en="Original template by " data-zh="原模板作者 ">Original template by </span><a href="https://github.com/jonbarron/jonbarron_website" target="_blank" rel="noopener noreferrer">Jon Barron</a></span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="citation-dialog" aria-labelledby="citation-title">
+  <div class="dialog-head">
+    <h2 id="citation-title">BibTeX</h2>
+    <button id="close-dialog" aria-label="Close citation">×</button>
+  </div>
+  <pre><code id="citation-text"></code></pre>
+  <div class="dialog-bottom">
+    <span id="copy-status" role="status"></span>
+    <button id="copy-citation" class="action primary" data-en="Copy citation" data-zh="复制引用">Copy citation</button>
+  </div>
+</dialog>
+</body>
+</html>

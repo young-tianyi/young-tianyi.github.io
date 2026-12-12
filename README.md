@@ -1,15 +1,22 @@
 # Tianyi Yang · Academic Homepage
 
-A bilingual academic homepage for GitHub Pages, based directly on the open-source template by Jon Barron: https://github.com/jonbarron/jonbarron_website. The original 800px table layout, Lato typography, publication rows, and highlight color are retained. No analytics scripts from the original website are included.
+A bilingual academic homepage for GitHub Pages. The original site used [Jon Barron’s template](https://github.com/jonbarron/jonbarron_website). The current page uses semantic HTML, local assets and vanilla JavaScript. It includes no analytics.
 
 ## Edit your page
 
-- `profile.js`: name, biography, research interests, email, GitHub, Scholar, CV, and photo.
-- `index.html`: papers, authors, venues, and publication links.
-- `style.css`: responsive layout and visual style.
-- `main.js`: language switching and BibTeX display.
+- Edit `profile.js` for the profile, links and photo. Keep the initial English content and profile metadata in `index.html` in sync for search engines and visitors with JavaScript disabled.
+- Edit `index.html` for news, papers, links and experience.
+- Edit `style.css` for responsive layouts and typography.
+- Edit `main.js` for navigation, language switching, BibTeX and GitHub stars.
+- Edit `scene.js` to change the depth palette or point cloud projection.
 
-To add a portrait, upload a photo and set `portrait` in `profile.js` to its filename.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` at the repository root and visit http://127.0.0.1:8000/ to preview all views. Browsers restrict canvas pixel access when opening separate files over `file://`.
+
+## Cover
+
+The landscape in `assets/horizon.webp` is original artwork made with OpenAI image generation. [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) supplied the offline relative depth estimate in `assets/distance.png`. The two alternate views illustrate the same fictional landscape. They use relative distances for visualization only. To change the landscape, regenerate its depth map with the same framing, storing near pixels as light grayscale values and far pixels as dark values. The browser renders points only when requested.
+
+[Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) is self-hosted under the [SIL Open Font License](assets/OFL.txt).
 
 ## Publish
 
@@ -35,7 +42,7 @@ Paper thumbnails are sourced from their respective papers. The OmniNavBench thum
 - AutoLab: official organization avatar from https://github.com/AutoLab-SAI-SJTU (https://avatars.githubusercontent.com/u/219082940?v=4), edited to remove the black background and saved as `autolab-logo-transparent.png`.
 - VCL Lab: the logo from the user-selected reference https://chang-xinhai.github.io/images/experience/webp/VCL.webp.
 
-- DepthCore: owl logo supplied by Tianyi Yang, used unchanged as `depthcore-logo.png`.
+- DepthCore: owl logo supplied by Tianyi Yang, served in WebP from `depthcore-generated.png`.
 - DiDi Voyager: orange symbol extracted from the official DiDi vector identity, https://website.didiglobal.com/dist/media/logo-en.cdc5b041.svg; original symbol geometry and colors retained in `didi-logo.svg`.
 
 ## Publication resources
@@ -48,9 +55,9 @@ Paper thumbnails are sourced from their respective papers. The OmniNavBench thum
 
 `portrait-sketch.png` was created with the built-in image generation tool from a photograph supplied by Tianyi Yang. Final prompt: simplify the portrait into minimal black line art on white, keeping the glasses, tousled hair, red T-shirt, three-quarter pose, slight smile and thumbs-up; use black hair and flat red clothing, sparse facial and hand contours, no dormitory background, text or watermark, with a square composition suitable for circular cropping. The original photograph is not included in this repository.
 
-The current avatar is `portrait-color-v2.png`, revised with the built-in image generation tool at Tianyi Yang's request: preserve the original face proportions and natural expression with less beautification, use the earlier colored drawing style, and keep the foreground thumbs-up deliberately blurred like the reference photograph. `portrait-sketch.png` is the previous unused variant.
+An earlier avatar was `portrait-color-v2.png`, revised with the built-in image generation tool at Tianyi Yang's request: preserve the original face proportions and natural expression with less beautification, use the earlier colored drawing style, and keep the foreground thumbs-up deliberately blurred like the reference photograph. `portrait-sketch.png` is the previous unused variant.
 
-The active portrait is now `portrait-selected.png`, the colored illustration explicitly selected and supplied by Tianyi Yang, copied unchanged. The earlier portrait files are unused variants.
+The active portrait in `assets/portrait.webp` is a compressed copy of `portrait-selected.png`, the colored illustration selected and supplied by Tianyi Yang. The original file remains available. The earlier portrait files are unused variants.
 
 ## GitHub star counts
 

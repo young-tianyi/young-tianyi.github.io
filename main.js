@@ -1,21 +1,115 @@
-const profile=window.PROFILE;
-let language='en';
-document.getElementById('name').textContent=profile.name+(profile.chineseName?' / '+profile.chineseName:'');
+const profile = window.PROFILE;
+let language = 'en';
+const heading = document.getElementById('name');
+heading.textContent = [profile.name, profile.chineseName].filter(Boolean).join(' / ');
 
-const links=document.getElementById('profile-links');links.replaceChildren();
-for(const [label,url] of [['Email',profile.email?'mailto:'+profile.email:''],['GitHub',profile.github],['Scholar',profile.scholar],['CV',profile.cv]]){if(!url)continue;const a=document.createElement('a');a.textContent=label;a.href=url;if(!url.startsWith('mailto:')){a.target='_blank';a.rel='noopener noreferrer'}if(links.childNodes.length)links.append(document.createTextNode(' \u00a0/\u00a0 '));links.append(a)}
-if(profile.portrait){
-  const p=document.getElementById('portrait');
-  const i=p.querySelector('img')||document.createElement('img');
-  i.src=profile.portrait;i.alt=profile.name;i.width=256;i.height=256;i.decoding='async';
-  Object.assign(p.style,{maxHeight:'256px',overflow:'hidden'});
-  Object.assign(i.style,{display:'block',width:'100%',maxWidth:'256px',height:'auto',maxHeight:'256px',objectFit:'contain',borderRadius:'50%'});
-  if(!i.parentNode)p.append(i);
+const links = document.getElementById('profile-links');
+const contact = document.getElementById('contact');
+contact.hidden = !profile.email;
+contact.textContent = profile.email;
+contact.href = 'mailto:' + profile.email;
+links.replaceChildren();
+for (const [label, url, icon] of [
+  ['Email', profile.email && contact.href, 'mail'],
+  ['GitHub', profile.github, 'github'],
+  ['Scholar', profile.scholar, 'external'],
+  ['CV', profile.cv, 'external'],
+]) {
+  if (!url) continue;
+  const link = document.createElement('a');
+  link.className = 'action';
+  link.href = url;
+  link.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#${icon}"/></svg>`;
+  if (icon === 'mail') {
+    link.classList.add('primary');
+    link.insertAdjacentHTML('beforeend', '<span data-en="Email" data-zh="邮箱">Email</span>');
+  } else {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(label);
+  }
+  links.append(link);
 }
-function setLanguage(lang){language=lang;document.getElementById('bio').innerHTML=profile.bio[lang];document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);for(const key of ['role','interests']){const el=document.getElementById(key);if(el)el.textContent=profile[key][lang]};document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));setLanguage(language);
-const citations={
-omninavbench:`@inproceedings{sun2026omninavbench,
+
+const portrait = document.getElementById('portrait');
+portrait.hidden = !profile.portrait;
+if (profile.portrait) {
+  const photo = portrait.querySelector('img');
+  photo.src = profile.portrait;
+  photo.alt = profile.name;
+}
+
+const header = document.getElementById('header');
+const menu = document.getElementById('menu');
+const navigation = document.getElementById('navigation');
+const sections = [...navigation.querySelectorAll('a')].map(link => ({
+  link, section: document.querySelector(link.hash),
+}));
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  header.classList.toggle('open', open);
+}
+
+menu.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && header.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+header.addEventListener('focusout', event => {
+  if (!header.contains(event.relatedTarget)) setMenu(false);
+});
+
+function updateHeader() {
+  const threshold = Math.min(220, window.innerHeight * 0.3);
+  let current = sections[0].link;
+  for (const {link, section} of sections) {
+    if (section.getBoundingClientRect().top <= threshold) current = link;
+  }
+  header.classList.toggle('scrolled', window.scrollY > 48);
+  if (current.hasAttribute('aria-current')) return;
+  navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  current.setAttribute('aria-current', 'location');
+}
+window.addEventListener('scroll', updateHeader, {passive: true});
+window.addEventListener('resize', updateHeader);
+window.addEventListener('pageshow', updateHeader);
+
+const languageButtons = document.querySelectorAll('[data-lang]');
+function setLanguage(lang) {
+  language = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('bio').innerHTML = profile.bio[lang];
+  document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset[lang]);
+  const interests = document.getElementById('interests');
+  interests.replaceChildren();
+  for (const topic of profile.interests[lang].split('·')) {
+    const span = document.createElement('span');
+    span.textContent = topic.trim();
+    interests.append(span);
+  }
+  for (const button of languageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+  }
+  menu.setAttribute('aria-label', lang === 'zh' ? '菜单' : 'Menu');
+  navigation.setAttribute('aria-label', lang === 'zh' ? '主导航' : 'Main');
+  document.querySelector('.explore').setAttribute('aria-label', lang === 'zh' ? '向下探索' : 'Scroll to explore');
+  document.querySelector('.modes').setAttribute('aria-label', lang === 'zh' ? '场景视图' : 'Scene views');
+  document.querySelector('[data-view="depth"]').title = lang === 'zh' ? '估算的相对深度' : 'Estimated relative depth';
+  document.querySelector('[data-view="points"]').title = lang === 'zh' ? '移动指针探索点云' : 'Move the pointer to explore the point cloud';
+  document.getElementById('close-dialog').setAttribute('aria-label', lang === 'zh' ? '关闭引用' : 'Close citation');
+  updateHeader();
+}
+languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+setLanguage(language);
+
+const citations = {
+  omninavbench: `@inproceedings{sun2026omninavbench,
   title = {Beyond Isolation: A Unified Benchmark for General-Purpose Navigation},
   author = {Sun, Samson and Yang, Tianyi and Wang, Tengyue and Xue, Yikai and Xu, Zhengjie and Zhang, Lingming and Zhang, Qichen and Liang, Chao and Zhang, Zhipeng},
   booktitle = {Robotics: Science and Systems},
@@ -23,27 +117,53 @@ omninavbench:`@inproceedings{sun2026omninavbench,
   url = {https://www.roboticsproceedings.org/rss22/p132.html}
 }`,
 
-opendepth:`@article{zhang2026opendepth,
+  opendepth: `@article{zhang2026opendepth,
   title = {OpenDepth: Repurposing Image Editing Priors for Robust Open-World Monocular Depth Estimation},
   author = {Zhang, Mengke and Yang, Tianyi and Li, Xinzhuo and Ming, Anlong},
   journal = {arXiv preprint arXiv:2610.17610},
   year = {2026},
   url = {https://arxiv.org/abs/2610.17610}
 }`,
-drive3r:`@article{yang2026drive3r,
+  drive3r: `@article{yang2026drive3r,
   title = {Drive3R: Block-wise Streaming Geometric Foundation Models for Autonomous Driving},
   author = {Yang, Tianyi and Yang, Haojun and Xiao, Jipeng and Chen, Xuesong and Shi, Shaoshuai and Jiang, Li and Zhang, Zhipeng},
   journal = {arXiv preprint arXiv:2610.15112},
   year = {2026},
   url = {https://arxiv.org/abs/2610.15112}
-}`};
-const dialog=document.getElementById('citation-dialog');
-const citationText=document.getElementById('citation-text');
-const status=document.getElementById('copy-status');
-document.querySelectorAll('[data-bib]').forEach(b=>b.addEventListener('click',()=>{citationText.textContent=citations[b.dataset.bib];status.textContent='';dialog.showModal()}));
-document.getElementById('close-dialog').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-document.getElementById('copy-citation').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(citationText.textContent);status.textContent=language==='zh'?'已复制':'Copied'}catch{const s=window.getSelection();s.removeAllRanges();const r=document.createRange();r.selectNodeContents(citationText);s.addRange(r);status.textContent=language==='zh'?'请复制已选中的文本':'Please copy the selected text'}});
+}`,
+};
+
+const dialog = document.getElementById('citation-dialog');
+const citationText = document.getElementById('citation-text');
+const copyStatus = document.getElementById('copy-status');
+document.querySelectorAll('[data-bib]').forEach(button => {
+  button.addEventListener('click', () => {
+    citationText.textContent = citations[button.dataset.bib];
+    copyStatus.textContent = '';
+    dialog.showModal();
+  });
+});
+document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const {left, right, top, bottom} = dialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+    dialog.close();
+  }
+});
+document.getElementById('copy-citation').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(citationText.textContent);
+    copyStatus.textContent = language === 'zh' ? '已复制' : 'Copied';
+  } catch {
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    const range = document.createRange();
+    range.selectNodeContents(citationText);
+    selection.addRange(range);
+    copyStatus.textContent = language === 'zh' ? '请复制已选中的文本' : 'Please copy the selected text';
+  }
+});
 
 // Check GitHub whenever the page becomes active, and keep the last known counts offline.
 const starRefreshInterval = 4 * 60 * 1000;
