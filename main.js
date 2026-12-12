@@ -1,7 +1,9 @@
 const profile = window.PROFILE;
 let language = 'en';
 const heading = document.getElementById('name');
-heading.textContent = [profile.name, profile.chineseName].filter(Boolean).join(' / ');
+const displayName = [profile.name, profile.chineseName].filter(Boolean).join(' / ');
+// A different profile name uses the text heading instead of this wordmark.
+if (displayName !== heading.textContent.trim()) heading.textContent = displayName;
 
 const links = document.getElementById('profile-links');
 const emailUrl = profile.email && 'mailto:' + profile.email;

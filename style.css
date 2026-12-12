@@ -166,6 +166,28 @@ h1 {
   margin-left: -.015em;
   text-shadow: 0 2px 22px #07152212;
 }
+.signature { display: none; }
+h1:has(.signature) {
+  width: min(5.35em, 100%);
+  margin-left: -.036em;
+}
+h1:has(.signature) span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+h1:has(.signature) .signature { display: block; width: 100%; height: auto; }
+#signature-strokes path {
+  fill: none;
+  stroke: white;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1:has(.signature) + #interests { margin-top: clamp(13px, 1.33vw, 26px); }
 #interests {
   margin-top: clamp(22px, 2.1vw, 36px);
   color: #f0f4f8;
@@ -543,6 +565,8 @@ pre {
   .scene::after { background: linear-gradient(180deg, #08152166, transparent 44%, transparent 72%, #050d16de); }
   .introduction { padding: 0; }
   h1 { font-size: min(17.2vw, 8vw + 40px, 102px); }
+  h1:has(.signature) { width: min(5.38em, 100%); }
+  h1:has(.signature) + #interests { margin-top: clamp(15px, 2.1vw, 24px); }
   #interests {
     font-size: clamp(12px, min(3.4vw, 1.15vw + 9px), 18px);
     margin-top: clamp(18px, 3.2vw, 28px);
@@ -587,8 +611,19 @@ pre {
     32% { transform: translateY(-13px); animation-timing-function: ease-in; }
     82% { transform: translateY(-3px); animation-timing-function: ease-in; }
   }
+  /* Reveal each ink outline along its own pen path, including the two dots. */
+  #signature-strokes path {
+    stroke-dasharray: 1 2;
+    animation: write var(--duration) var(--ease) var(--delay) backwards;
+  }
+  @keyframes write {
+    from { stroke-dashoffset: 1; opacity: 0; }
+    1% { opacity: 1; }
+    to { stroke-dashoffset: 0; }
+  }
   .scene { animation: settle 4.5s cubic-bezier(.2,.6,.2,1) both; }
-  .introduction { animation: appear .8s ease-out both; }
+  #interests { animation: appear .72s ease-out .18s both; }
+  #profile-links { animation: appear .72s ease-out .3s both; }
   @keyframes settle {
     from { transform: scale(1.032); }
     to { transform: none; }

@@ -17,6 +17,8 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` at the repository root and vi
 
 ## Cover
 
+The hand-lettered name uses an inline SVG in `index.html`. The paths in `#wordmark` hold the ink outlines, and each mask in `#signature-strokes` controls the order and timing of one stroke. With reduced motion the complete name is visible immediately. The heading also contains the name as accessible text. When changing the name, remove the signature SVG from the heading or update the artwork to match.
+
 The landscape in `assets/horizon.webp` is original artwork made with OpenAI image generation. [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) supplied the offline relative depth estimate in `assets/distance.png`. The two alternate views illustrate the same fictional landscape. They use relative distances for visualization only. To change the landscape, regenerate its depth map with the same framing, storing near pixels as light grayscale values and far pixels as dark values. The browser renders points only when requested.
 
 [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) is self-hosted under the [SIL Open Font License](assets/OFL.txt).
