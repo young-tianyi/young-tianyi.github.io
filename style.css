@@ -622,10 +622,11 @@ pre {
   /* Isolate repaints to the name only while the ink is moving. */
   [data-intro] h1:has(.signature) { contain: paint; will-change: transform; }
   [data-intro="waiting"] .signature { visibility: hidden; }
-  [data-intro="writing"] #signature-strokes path {
+  :is([data-intro="writing"], [data-intro="paused"]) #signature-strokes path {
     stroke-dasharray: 1 2;
     animation: write var(--duration) var(--ease) var(--delay) backwards;
   }
+  [data-intro="paused"] #signature-strokes path { animation-play-state: paused; }
   @keyframes write {
     from { stroke-dashoffset: 1; opacity: 0; }
     1% { opacity: 1; }

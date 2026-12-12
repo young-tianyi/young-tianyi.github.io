@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css?v=20261213a">
+<link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" as="image" href="assets/horizon.avif" type="image/avif" fetchpriority="high">
 <meta name="author" content="Tianyi Yang">
 <meta name="description" content="Tianyi Yang's academic homepage. BUPT undergraduate researching 3D vision, embodied intelligence, and coding agents. Publications, projects, and news.">
@@ -153,33 +153,6 @@
         <source type="image/avif" srcset="assets/horizon.avif">
         <img id="landscape" src="assets/horizon.webp" width="1672" height="941" alt="" decoding="async" fetchpriority="high">
       </picture>
-      <script>
-        // Start on a painted cover without waiting for the rest of the page.
-        (() => {
-          const photo = document.getElementById('landscape');
-          const root = document.documentElement;
-          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-          if (!photo.decode || reducedMotion.matches) return;
-          if (location.hash && location.hash !== '#home') return;
-
-          root.dataset.intro = 'waiting';
-          photo.classList.add('decoding');
-          const reveal = () => photo.classList.remove('decoding');
-          const decoded = photo.decode().then(reveal, reveal);
-          // On slow connections start over the small preview, then fade in the full image.
-          const timeout = new Promise(resolve => setTimeout(resolve, 600));
-          Promise.race([decoded, timeout]).then(() => {
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-              const finish = () => delete root.dataset.intro;
-              if (reducedMotion.matches) return finish();
-              const lastStroke = document.querySelector('#pen-g path');
-              lastStroke.addEventListener('animationend', finish, { once: true });
-              lastStroke.addEventListener('animationcancel', finish, { once: true });
-              root.dataset.intro = 'writing';
-            }));
-          });
-        })();
-      </script>
       <canvas id="visualization"></canvas>
     </div>
     <div class="wide introduction">
@@ -188,6 +161,66 @@
         <svg class="signature" aria-hidden="true" viewBox="0 0 795 194"><use href="#wordmark"/></svg>
       </h1>
       <p id="interests"><span>3D Vision</span><span>Embodied Intelligence</span><span>Coding Agents</span></p>
+      <script>
+        (() => {
+          const root = document.documentElement;
+          const photo = document.getElementById('landscape');
+          const signature = document.querySelector('#name .signature');
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+          if (!signature || reducedMotion.matches || !window.IntersectionObserver) return;
+
+          root.dataset.intro = 'waiting';
+          const lastStroke = document.querySelector('#pen-g path');
+          let visible = false;
+          const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.intersectionRatio >= 0.95;
+            updatePlayback();
+          }, { threshold: 0.95, rootMargin: '-72px 0px 0px' });
+
+          function updatePlayback() {
+            if (reducedMotion.matches) return finish();
+            if (visible && !document.hidden) {
+              root.dataset.intro = 'writing';
+            } else if (root.dataset.intro === 'writing') {
+              root.dataset.intro = 'paused';
+            }
+          }
+
+          function finish() {
+            observer.disconnect();
+            document.removeEventListener('visibilitychange', updatePlayback);
+            lastStroke.removeEventListener('animationend', finish);
+            lastStroke.removeEventListener('animationcancel', finish);
+            delete root.dataset.intro;
+          }
+
+          // On slow connections write over the preview after at most 600 ms.
+          photo.classList.add('decoding');
+          const reveal = () => photo.classList.remove('decoding');
+          const decoded = photo.decode ? photo.decode().then(reveal, reveal) : reveal();
+          const timeout = new Promise(resolve => setTimeout(resolve, 600));
+
+          // On a deep link, skip the initial scroll animation. Only observe
+          // the name after the browser has navigated to the requested section.
+          const anchored = location.hash && location.hash !== '#home';
+          const positioned = anchored && new Promise(resolve => {
+            root.style.scrollBehavior = 'auto';
+            window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+              root.style.removeProperty('scroll-behavior');
+              resolve();
+            }), { once: true });
+          });
+
+          Promise.all([Promise.race([decoded, timeout]), positioned]).then(() => {
+            requestAnimationFrame(() => {
+              lastStroke.addEventListener('animationend', finish);
+              lastStroke.addEventListener('animationcancel', finish);
+              document.addEventListener('visibilitychange', updatePlayback);
+              observer.observe(signature);
+            });
+          });
+        })();
+      </script>
       <div id="profile-links">
         <a class="action primary" href="mailto:3662748738@bupt.edu.cn">
           <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-en="Email" data-zh="邮箱">Email</span>

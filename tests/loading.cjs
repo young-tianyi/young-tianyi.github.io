@@ -87,3 +87,27 @@ test('defer auxiliary requests, cancel pending views and reuse downloaded data',
   await page.waitForFunction(refreshed);
   assert.equal(counts, 3);
 });
+
+test('a visit to About saves the handwriting for the first visible trip home', async t => {
+  const page = await openPage(t);
+  await page.route('https://api.github.com/**', route => route.abort());
+  await page.goto(site + '#about');
+  await page.waitForFunction(() => location.hash === '#about' && scrollY > 300);
+  await page.waitForSelector('html[data-intro=waiting]');
+  assert.deepEqual(await page.evaluate(() => window.strokes), []);
+
+  await page.click('.logo');
+  await page.waitForFunction(() => window.strokes.length >= 2);
+  await page.evaluate(() => document.querySelector('#about').scrollIntoView({ behavior: 'instant' }));
+  await page.waitForSelector('html[data-intro=paused]');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForFunction(() => window.strokes.length === 13 &&
+    !document.documentElement.hasAttribute('data-intro'));
+  assert.equal(await page.evaluate(() => new Set(window.strokes).size), 13);
+
+  await page.evaluate(() => document.querySelector('#about').scrollIntoView({ behavior: 'instant' }));
+  await page.click('.logo');
+  await page.waitForFunction(() => scrollY === 0);
+  assert.equal(await page.evaluate(() => window.strokes.length), 13);
+  assert.ok(await page.locator('.signature').isVisible());
+});
