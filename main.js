@@ -122,6 +122,11 @@ function setLanguage(lang) {
   document.querySelector('.modes').setAttribute('aria-label', lang === 'zh' ? '场景视图' : 'Scene views');
   document.querySelector('[data-view="depth"]').title = lang === 'zh' ? '估算的相对深度' : 'Estimated relative depth';
   document.querySelector('[data-view="points"]').title = lang === 'zh' ? '移动指针探索点云' : 'Move the pointer to explore the point cloud';
+  const replay = document.getElementById('replay-signature');
+  if (replay) {
+    replay.title = lang === 'zh' ? '重播签名动画' : 'Replay signature';
+    replay.setAttribute('aria-label', replay.title);
+  }
   document.getElementById('close-dialog').setAttribute('aria-label', lang === 'zh' ? '关闭引用' : 'Close citation');
   document.querySelector('.court').setAttribute('aria-label', lang === 'zh' ? '让篮球弹跳' : 'Bounce the basketball');
   updateHeader();

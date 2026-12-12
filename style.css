@@ -170,6 +170,7 @@ h1 {
 }
 .signature { display: none; }
 h1:has(.signature) {
+  position: relative;
   width: min(5.35em, 100%);
   margin-left: -.036em;
 }
@@ -182,14 +183,10 @@ h1:has(.signature) span {
   white-space: nowrap;
 }
 h1:has(.signature) .signature { display: block; width: 100%; height: auto; }
-:root:not([data-intro]) #wordmark > g { mask: none; }
-#signature-strokes path {
-  fill: none;
-  stroke: white;
-  stroke-width: 12;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.ink, #replay-signature { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ink { pointer-events: none; }
+#replay-signature { z-index: 1; border-radius: 8px; }
+[data-intro="waiting"] .signature, h1:has(.ink) .signature { opacity: 0; }
 h1:has(.signature) + #interests { margin-top: clamp(13px, 1.33vw, 26px); }
 #interests {
   margin-top: clamp(22px, 2.1vw, 36px);
@@ -619,19 +616,6 @@ pre {
   #landscape { transition: opacity .32s ease-out; }
   #landscape.decoding { opacity: 0; }
 
-  /* Isolate repaints to the name only while the ink is moving. */
-  [data-intro] h1:has(.signature) { contain: paint; will-change: transform; }
-  [data-intro="waiting"] .signature { visibility: hidden; }
-  :is([data-intro="writing"], [data-intro="paused"]) #signature-strokes path {
-    stroke-dasharray: 1 2;
-    animation: write var(--duration) var(--ease) var(--delay) backwards;
-  }
-  [data-intro="paused"] #signature-strokes path { animation-play-state: paused; }
-  @keyframes write {
-    from { stroke-dashoffset: 1; opacity: 0; }
-    1% { opacity: 1; }
-    to { stroke-dashoffset: 0; }
-  }
   .scene { animation: settle 4.5s cubic-bezier(.2,.6,.2,1) both; }
   #interests { animation: appear .72s ease-out .18s both; }
   #profile-links { animation: appear .72s ease-out .3s both; }

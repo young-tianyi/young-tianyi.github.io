@@ -1,27 +1,43 @@
 // Run against the static preview server with Node.js, Playwright and Chrome.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 
 const site = process.env.SITE_URL || 'http://127.0.0.1:8000/';
 let browser;
-before(async () => { browser = await chromium.launch({ channel: 'chrome' }); });
+before(async () => {
+  browser = process.env.BROWSER === 'webkit'
+    ? await webkit.launch()
+    : await chromium.launch({ channel: 'chrome' });
+});
 after(async () => { await browser?.close(); });
 
 async function openPage(t, reducedMotion = 'no-preference') {
   const page = await browser.newPage({ reducedMotion, viewport: { width: 390, height: 844 } });
   t.after(() => page.close());
-  page.setDefaultTimeout(6000);
-  await page.addInitScript(() => {
-    window.strokes = [];
-    document.addEventListener('animationstart', event => {
-      if (event.animationName === 'write') window.strokes.push(event.target.parentElement.id);
-    });
-  });
+  page.setDefaultTimeout(10000);
   return page;
 }
 
-test('a stalled cover cannot block the signature or cause a second play', async t => {
+// Count real ink on the left or right side, not just animation events.
+function inkInRegion([left, width]) {
+  const canvas = document.querySelector('h1 canvas.ink');
+  if (!canvas) return 0;
+  const pixels = canvas.getContext('2d').getImageData(left, 0, width, canvas.height).data;
+  let filled = 0;
+  for (let i = 3; i < pixels.length; i += 4) {
+    if (pixels[i] > 128) filled++;
+  }
+  return filled;
+}
+
+async function checkFinished(page) {
+  await page.waitForFunction(() => !document.documentElement.hasAttribute('data-intro'));
+  assert.equal(await page.locator('h1 .ink').count(), 0);
+  assert.equal(await page.locator('h1 .signature').evaluate(el => getComputedStyle(el).opacity), '1');
+}
+
+test('a stalled cover still shows successive strokes and a crisp final name', async t => {
   const page = await openPage(t);
   let release;
   const gate = new Promise(resolve => { release = resolve; });
@@ -30,17 +46,15 @@ test('a stalled cover cannot block the signature or cause a second play', async 
     await route.continue();
   });
   await page.goto(site, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.strokes.length > 0);
+  await page.waitForFunction(inkInRegion, [0, 760]);
+  assert.equal(await page.evaluate(inkInRegion, [820, 760]), 0);
   assert.equal(await page.locator('#landscape').evaluate(el => el.complete), false);
   release();
-  await page.waitForLoadState('load');
-  await page.waitForFunction(() => !document.documentElement.hasAttribute('data-intro'));
-  const strokes = await page.evaluate(() => window.strokes);
-  assert.equal(strokes.length, 13);
-  assert.equal(new Set(strokes).size, 13);
-  assert.equal(strokes[0], 'pen-T-bar');
-  assert.equal(strokes.at(-1), 'pen-g');
-  assert.ok(await page.locator('.signature').isVisible());
+  await page.waitForFunction(inkInRegion, [1200, 380]);
+  await checkFinished(page);
+  await page.click('#replay-signature');
+  await page.waitForFunction(inkInRegion, [0, 760]);
+  await checkFinished(page);
 });
 
 test('defer auxiliary requests, cancel pending views and reuse downloaded data', async t => {
@@ -60,7 +74,7 @@ test('defer auxiliary requests, cancel pending views and reuse downloaded data',
   });
   await page.goto(site);
   await page.waitForSelector('.modes:not([hidden])');
-  assert.deepEqual(await page.evaluate(() => window.strokes), []);
+  assert.equal(await page.locator('h1 .ink').count(), 0);
   assert.ok(await page.locator('.signature').isVisible());
   assert.equal(maps, 0);
   assert.equal(counts, 0);
@@ -93,21 +107,27 @@ test('a visit to About saves the handwriting for the first visible trip home', a
   await page.route('https://api.github.com/**', route => route.abort());
   await page.goto(site + '#about');
   await page.waitForFunction(() => location.hash === '#about' && scrollY > 300);
-  await page.waitForSelector('html[data-intro=waiting]');
-  assert.deepEqual(await page.evaluate(() => window.strokes), []);
-
+  assert.equal(await page.locator('h1 .ink').count(), 0);
   await page.click('.logo');
-  await page.waitForFunction(() => window.strokes.length >= 2);
+  await page.waitForFunction(inkInRegion, [0, 760]);
   await page.evaluate(() => document.querySelector('#about').scrollIntoView({ behavior: 'instant' }));
   await page.waitForSelector('html[data-intro=paused]');
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await page.waitForFunction(() => window.strokes.length === 13 &&
-    !document.documentElement.hasAttribute('data-intro'));
-  assert.equal(await page.evaluate(() => new Set(window.strokes).size), 13);
+  await page.waitForFunction(inkInRegion, [1200, 380]);
+  await checkFinished(page);
 
   await page.evaluate(() => document.querySelector('#about').scrollIntoView({ behavior: 'instant' }));
   await page.click('.logo');
   await page.waitForFunction(() => scrollY === 0);
-  assert.equal(await page.evaluate(() => window.strokes.length), 13);
-  assert.ok(await page.locator('.signature').isVisible());
+  await checkFinished(page);
+});
+
+test('failed drawing keeps the inline name', async t => {
+  const page = await openPage(t);
+  await page.addInitScript(() => {
+    CanvasRenderingContext2D.prototype.stroke = () => { throw new Error('forced error'); };
+  });
+  await page.goto(site);
+  await checkFinished(page);
+  assert.equal(await page.getByRole('heading', { name: 'Tianyi Yang' }).count(), 1);
 });
