@@ -140,9 +140,11 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
 }
 .scene, .scene::after, .scene > * { position: absolute; inset: 0; }
 .scene { z-index: -1; pointer-events: none; }
-.scene > * {
-  width: 100%;
-  height: 100%;
+.scene > *, #landscape { width: 100%; height: 100%; }
+.scene picture {
+  background: url("data:image/webp;base64,UklGRmIEAABXRUJQVlA4IFYEAACQHgCdASqwAGMAPrFUpE4nJKemJDM6YPAWCWUDxO2zTDBAxNJZAqYFRzqVPpfMC9HfcfguCg8G3VnRmJaT3D2WuIMEWo4ekAHdmo+DwpHAYFmT53C2MIU5Mb1VIVS5wdtgIfumw/rKeEV/vhCXw2N4bpQ6xV4PYh+dIHzzcz+qPntOtLjp/ZrVzzZUf6v3prYRsoAxWZt/vxQ9DPe/pbyHyoens6XzlvjiKIRF8MB2Sn6pNvXWsqcOst0RVhYnSfmVYTQoUk2QtN8zj1m/moeWRiVt3J04mDu3sigO/JEb7C6Nj1CnMOv7s96q88GMrPGcIdBu3j+kWkedqKBAAP73XyHBIUu0COyct3eMW+iydb5OenJGmXwMPY+2N7vDd/A2nUXjzpJjMAvD4kUWRqSPr+yH/vUASZajgUJkNHWvQYiLakhtlf4dLmOUrsfsPm4vC2QJe3oNvR88Ng2WBNW67ZbwtGFqBkqSzQIlCWnDdrhG1+dbN7OUbMAH0QODMwieMCqUxJ26OgmCBMj3wX89Q+L7DYMNpweFyHusED45MkD6w9uvy6Dxj7J/aXfbK/NUec/Kc25+Fo5UGe9I95Va2tQ3U4CQeywxHkjp1tRBsG1Jl58J6MXMS75sLxiGmcMcIxYj8B+8RHa7XBxI42d4vE7n5NCangu6iXPHC4RKRs1pO1IsILBjNcbi9UWkss++wKDlDOvHwCkdvgROmY6WG7MVNLqNNnuT+njjRlGoE4an/Vu0WnCzenYrj98Jr/G55wce091/2iZlCAWwmkDEJoLXujIP4Z7fFer42/lpNgtEJtIMYG3D+PQWogX5B/u6o1b8DkifR4Vd/F9jDZ8CJ6Vybhrq+oDOLrpiUcEqrX/7ZoMs4AmV1GVN13mMjyCAQ9Os+Z8xO6sHd+TEUJqbi+GP5EEfrsS8a4eIpQe9macH1XTi5eGTTe5++0nz91FDa4U8cxuaOmWCan1aoyG4d9e5l87uCSQKO4jeLORmZZ7fPlE/VkKQKWB1vZm8ptVPSVwTFNoAj/wSrPl810GMtAfocMFQSlaRWVg/Dp3NUB8Tn2Z0Vs1CKm1gQZmxhgS6ghgTl/kYfiYa7k3HmhZTujCpc+yQxZT5yP09byQu5OZFiFnRdRs6wXzvPoVD2KraWUNsgRl9Siwsggzz/tz0U/W+GWdZiul7kIGTqWFKt/vKnPq7f5Ud/s/L+cKqlIcuMZZhHNmRiuifUOJLCRgNeUhAs4w2NeqPRHIVDfgCvlqiY+JF2ykAUeNiOBkTbIErtixmBaLxJovPz0WKqUdon0RK7v2TuyIA4v2KY9WpV+HLQMQbSI06eih9mhrQ6IBqWsh5brJuKp8CyztgRk9IgkgIc67doFN1bAqub8SM27rp3KdaFMHzL4L2gdzn9Sj8PWEBpzGtVsrrELCoz4yYIV8UoaipiXUo2rxfaamuaylHaiM9oHvrZxhVxlcUAPyvhqaEAAA=") 68% 38% / cover;
+}
+#landscape, #visualization {
   object-fit: cover;
   object-position: 68% 38%;
 }
@@ -180,6 +182,7 @@ h1:has(.signature) span {
   white-space: nowrap;
 }
 h1:has(.signature) .signature { display: block; width: 100%; height: auto; }
+:root:not([data-intro]) #wordmark > g { mask: none; }
 #signature-strokes path {
   fill: none;
   stroke: white;
@@ -255,6 +258,7 @@ h1:has(.signature) + #interests { margin-top: clamp(13px, 1.33vw, 26px); }
 .modes .icon { width: 18px; height: 18px; }
 .modes button:hover, .modes button[aria-pressed=true] { color: white; }
 .modes button[aria-pressed=true] .icon { color: var(--orange); }
+.modes button[aria-busy=true] { cursor: progress; color: var(--orange); }
 .modes button[aria-pressed=true]::after {
   content: "";
   position: absolute;
@@ -561,7 +565,8 @@ pre {
     -webkit-mask-image: linear-gradient(to bottom, transparent, black 22%);
     mask-image: linear-gradient(to bottom, transparent, black 22%);
   }
-  .scene > * { object-position: 82% 40%; }
+  .scene picture { background-position: 82% 40%; }
+  #landscape, #visualization { object-position: 82% 40%; }
   .scene::after { background: linear-gradient(180deg, #08152166, transparent 44%, transparent 72%, #050d16de); }
   .introduction { padding: 0; }
   h1 { font-size: min(17.2vw, 8vw + 40px, 102px); }
@@ -611,8 +616,13 @@ pre {
     32% { transform: translateY(-13px); animation-timing-function: ease-in; }
     82% { transform: translateY(-3px); animation-timing-function: ease-in; }
   }
-  /* Reveal each ink outline along its own pen path, including the two dots. */
-  #signature-strokes path {
+  #landscape { transition: opacity .32s ease-out; }
+  #landscape.decoding { opacity: 0; }
+
+  /* Isolate repaints to the name only while the ink is moving. */
+  [data-intro] h1:has(.signature) { contain: paint; will-change: transform; }
+  [data-intro="waiting"] .signature { visibility: hidden; }
+  [data-intro="writing"] #signature-strokes path {
     stroke-dasharray: 1 2;
     animation: write var(--duration) var(--ease) var(--delay) backwards;
   }

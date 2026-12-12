@@ -3,6 +3,8 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css?v=20261213a">
+<link rel="preload" as="image" href="assets/horizon.avif" type="image/avif" fetchpriority="high">
 <meta name="author" content="Tianyi Yang">
 <meta name="description" content="Tianyi Yang's academic homepage. BUPT undergraduate researching 3D vision, embodied intelligence, and coding agents. Publications, projects, and news.">
 <title>Tianyi Yang | 3D Vision and Embodied Intelligence</title>
@@ -41,12 +43,10 @@
 }
 </script>
 <link rel="icon" href="favicon.svg?v=20261212" type="image/svg+xml">
-<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261212e">
 <script src="profile.js?v=20261212" defer></script>
-<script src="main.js?v=20261212e" defer></script>
-<script src="scene.js?v=20261212" defer></script>
-<script src="basketball.js?v=20261212" defer></script>
+<script src="main.js?v=20261213a" defer></script>
+<script src="scene.js?v=20261213a" fetchpriority="low" defer></script>
+<script src="basketball.js?v=20261212" fetchpriority="low" defer></script>
 </head>
 <body>
 <a href="#about" class="skip" data-en="Skip to biography" data-zh="跳到个人简介">Skip to biography</a>
@@ -149,7 +149,37 @@
 <main id="main">
   <section id="home" class="hero" aria-labelledby="name">
     <div class="scene" aria-hidden="true">
-      <img id="landscape" src="assets/horizon.webp" width="1672" height="941" alt="" fetchpriority="high">
+      <picture>
+        <source type="image/avif" srcset="assets/horizon.avif">
+        <img id="landscape" src="assets/horizon.webp" width="1672" height="941" alt="" decoding="async" fetchpriority="high">
+      </picture>
+      <script>
+        // Start on a painted cover without waiting for the rest of the page.
+        (() => {
+          const photo = document.getElementById('landscape');
+          const root = document.documentElement;
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+          if (!photo.decode || reducedMotion.matches) return;
+          if (location.hash && location.hash !== '#home') return;
+
+          root.dataset.intro = 'waiting';
+          photo.classList.add('decoding');
+          const reveal = () => photo.classList.remove('decoding');
+          const decoded = photo.decode().then(reveal, reveal);
+          // On slow connections start over the small preview, then fade in the full image.
+          const timeout = new Promise(resolve => setTimeout(resolve, 600));
+          Promise.race([decoded, timeout]).then(() => {
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              const finish = () => delete root.dataset.intro;
+              if (reducedMotion.matches) return finish();
+              const lastStroke = document.querySelector('#pen-g path');
+              lastStroke.addEventListener('animationend', finish, { once: true });
+              lastStroke.addEventListener('animationcancel', finish, { once: true });
+              root.dataset.intro = 'writing';
+            }));
+          });
+        })();
+      </script>
       <canvas id="visualization"></canvas>
     </div>
     <div class="wide introduction">
@@ -157,7 +187,7 @@
         <span>Tianyi Yang</span>
         <svg class="signature" aria-hidden="true" viewBox="0 0 795 194"><use href="#wordmark"/></svg>
       </h1>
-      <p id="interests">3D Vision · Embodied Intelligence · Coding Agents</p>
+      <p id="interests"><span>3D Vision</span><span>Embodied Intelligence</span><span>Coding Agents</span></p>
       <div id="profile-links">
         <a class="action primary" href="mailto:3662748738@bupt.edu.cn">
           <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-en="Email" data-zh="邮箱">Email</span>
@@ -193,7 +223,7 @@
 
     <section id="about" aria-labelledby="about-title">
       <div id="portrait">
-        <img src="assets/portrait.webp" alt="Tianyi Yang" width="256" height="256" loading="lazy">
+        <img src="assets/portrait.webp" srcset="assets/portrait-sm.webp 256w, assets/portrait.webp 512w" sizes="(max-width: 760px) 90px, 210px" alt="Tianyi Yang" width="256" height="256" loading="lazy" decoding="async" fetchpriority="low">
       </div>
       <div>
         <h2 id="about-title" data-en="About me" data-zh="关于我">About me</h2>
@@ -222,7 +252,7 @@
       </div>
 
       <article class="publication" id="omninavbench">
-        <a aria-label="OmniNavBench repository" class="figure" href="https://github.com/AutoLab-SAI-SJTU/OmniNavBench" rel="noopener noreferrer" target="_blank"><img alt="OmniNavBench paper teaser: navigation tasks, robot embodiments, simulation environments, and human demonstrations" height="448" loading="lazy" src="omninav-teaser.webp" width="925"/></a>
+        <a aria-label="OmniNavBench repository" class="figure" href="https://github.com/AutoLab-SAI-SJTU/OmniNavBench" rel="noopener noreferrer" target="_blank"><img alt="OmniNavBench paper teaser: navigation tasks, robot embodiments, simulation environments, and human demonstrations" height="448" loading="lazy" decoding="async" fetchpriority="low" src="omninav-teaser.webp" srcset="assets/omninav-teaser-720.webp 720w, omninav-teaser.webp 925w" sizes="(max-width: 760px) 82vw, (max-width: 1136px) 28vw, 350px" width="925"/></a>
         <div class="paper">
           <div class="venue">RSS 2026</div>
           <h3><a href="https://www.roboticsproceedings.org/rss22/p132.html" rel="noopener noreferrer" target="_blank"><span class="papertitle">Beyond Isolation: A Unified Benchmark for General-Purpose Navigation</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
@@ -242,7 +272,7 @@
       </article>
 
       <article class="publication" id="drive3r">
-        <a aria-label="Read Drive3R" class="figure" href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank"><img alt="Drive3R architecture for block-wise streaming 3D reconstruction" height="501" loading="lazy" src="drive3r.webp" width="1200"/></a>
+        <a aria-label="Read Drive3R" class="figure" href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank"><img alt="Drive3R architecture for block-wise streaming 3D reconstruction" height="501" loading="lazy" decoding="async" fetchpriority="low" src="drive3r.webp" srcset="assets/drive3r-720.webp 720w, drive3r.webp 1200w" sizes="(max-width: 760px) 82vw, (max-width: 1136px) 28vw, 350px" width="1200"/></a>
         <div class="paper">
           <div class="venue">arXiv 2026</div>
           <h3><a href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank"><span class="papertitle">Drive3R: Block-wise Streaming Geometric Foundation Models for Autonomous Driving</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
@@ -261,7 +291,7 @@
       </article>
 
       <article class="publication" id="opendepth">
-        <a aria-label="Read OpenDepth" class="figure" href="https://arxiv.org/abs/2610.17610" rel="noopener noreferrer" target="_blank"><img alt="OpenDepth comparison of depth estimates under darkness, rain, snow and motion blur" height="533" loading="lazy" src="opendepth.webp" width="1000"/></a>
+        <a aria-label="Read OpenDepth" class="figure" href="https://arxiv.org/abs/2610.17610" rel="noopener noreferrer" target="_blank"><img alt="OpenDepth comparison of depth estimates under darkness, rain, snow and motion blur" height="533" loading="lazy" decoding="async" fetchpriority="low" src="opendepth.webp" srcset="assets/opendepth-720.webp 720w, opendepth.webp 1000w" sizes="(max-width: 760px) 82vw, (max-width: 1136px) 28vw, 350px" width="1000"/></a>
         <div class="paper">
           <div class="venue">ACM Multimedia 2026</div>
           <h3><a href="https://arxiv.org/abs/2610.17610" rel="noopener noreferrer" target="_blank"><span class="papertitle">OpenDepth: Repurposing Image Editing Priors for Robust Open-World Monocular Depth Estimation</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
@@ -284,7 +314,7 @@
         <h3 data-en="Education" data-zh="教育经历" id="education-title">Education</h3>
         <div>
           <article class="entry">
-            <div class="emblem"><a href="https://www.pku.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="Peking University logo" class="org-logo" height="76" loading="lazy" src="pku-logo.png" width="76"/></a></div>
+            <div class="emblem"><a href="https://www.pku.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="Peking University logo" class="org-logo" height="76" loading="lazy" decoding="async" fetchpriority="low" src="pku-logo.png" width="76"/></a></div>
             <div class="entry-copy">
               <h4 data-en="Peking University" data-zh="北京大学">Peking University</h4>
               <span data-en="Wangxuan Institute of Computer Technology" data-zh="王选计算技术研究所">Wangxuan Institute of Computer Technology</span><br>
@@ -293,7 +323,7 @@
             <div class="dates"><span data-en="Incoming" data-zh="待入学">Incoming</span></div>
           </article>
           <article class="entry">
-            <div class="emblem"><a href="https://www.bupt.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="BUPT logo" class="org-logo bupt-seal" height="76" loading="lazy" src="assets/bupt.webp" width="76"/></a></div>
+            <div class="emblem"><a href="https://www.bupt.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="BUPT logo" class="org-logo bupt-seal" height="76" loading="lazy" decoding="async" fetchpriority="low" src="assets/bupt.webp" width="76"/></a></div>
             <div class="entry-copy">
               <h4 data-en="Beijing University of Posts and Telecommunications" data-zh="北京邮电大学">Beijing University of Posts and Telecommunications</h4>
               <span data-en="International School" data-zh="国际学院">International School</span><br>
@@ -308,7 +338,7 @@
         <h3 data-en="Research" data-zh="研究经历" id="research-experience-title">Research</h3>
         <div>
           <article class="entry">
-            <div class="emblem"><a href="http://vcl.pku.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="VCL Lab logo" class="org-logo vcl-mark" height="76" loading="lazy" src="vcl-logo.webp" width="76"/></a></div>
+            <div class="emblem"><a href="http://vcl.pku.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="VCL Lab logo" class="org-logo vcl-mark" height="76" loading="lazy" decoding="async" fetchpriority="low" src="assets/vcl-logo-sm.webp" width="76"/></a></div>
             <div class="entry-copy">
               <h4>VCL Lab</h4>
               <span data-en="Peking University" data-zh="北京大学">Peking University</span><br>
@@ -317,7 +347,7 @@
             <div class="dates"><span data-en="May 2026 – Present" data-zh="2026.05 – 至今">May 2026 – Present</span></div>
           </article>
           <article class="entry">
-            <div class="emblem"><a href="https://github.com/AutoLab-SAI-SJTU" rel="noopener noreferrer" target="_blank"><img alt="AutoLab logo" class="org-logo autolab-mark" height="76" loading="lazy" src="assets/autolab.webp" width="76"/></a></div>
+            <div class="emblem"><a href="https://github.com/AutoLab-SAI-SJTU" rel="noopener noreferrer" target="_blank"><img alt="AutoLab logo" class="org-logo autolab-mark" height="76" loading="lazy" decoding="async" fetchpriority="low" src="assets/autolab.webp" width="76"/></a></div>
             <div class="entry-copy">
               <h4>AutoLab</h4>
               <span data-en="Shanghai Jiao Tong University" data-zh="上海交通大学">Shanghai Jiao Tong University</span><br>
@@ -331,7 +361,7 @@
         <h3 data-en="Internships" data-zh="实习经历" id="internships-title">Internships</h3>
         <div>
           <article class="entry">
-            <div class="emblem"><img alt="DepthCore logo" class="org-logo depthcore-mark" height="76" loading="lazy" src="assets/depthcore.webp" width="76"/></div>
+            <div class="emblem"><img alt="DepthCore logo" class="org-logo depthcore-mark" height="76" loading="lazy" decoding="async" fetchpriority="low" src="assets/depthcore.webp" width="76"/></div>
             <div class="entry-copy">
               <h4><span data-en="DepthCore" data-zh="深度核芯">DepthCore</span></h4>
               <span data-en="Big Data Algorithm Intern" data-zh="大数据算法实习生">Big Data Algorithm Intern</span><br>
@@ -340,7 +370,7 @@
             <div class="dates"><span data-en="Oct. 2026 – Present" data-zh="2026.10 – 至今">Oct. 2026 – Present</span></div>
           </article>
           <article class="entry">
-            <div class="emblem"><img alt="DiDi Voyager logo" class="org-logo didi-mark" height="76" loading="lazy" src="didi-logo.svg" width="76"/></div>
+            <div class="emblem"><img alt="DiDi Voyager logo" class="org-logo didi-mark" height="76" loading="lazy" decoding="async" fetchpriority="low" src="didi-logo.svg" width="76"/></div>
             <div class="entry-copy">
               <h4>DiDi Voyager</h4>
               <span data-en="Technology / Big Data R&amp;D Intern" data-zh="技术/大数据研发实习生">Technology / Big Data R&amp;D Intern</span><br>

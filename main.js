@@ -47,7 +47,10 @@ const portrait = document.getElementById('portrait');
 portrait.hidden = !profile.portrait;
 if (profile.portrait) {
   const photo = portrait.querySelector('img');
-  photo.src = profile.portrait;
+  if (photo.getAttribute('src') !== profile.portrait) {
+    photo.removeAttribute('srcset');
+    photo.src = profile.portrait;
+  }
   photo.alt = profile.name;
 }
 
@@ -97,13 +100,18 @@ function setLanguage(lang) {
   language = lang;
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.getElementById('bio').innerHTML = profile.bio[lang];
-  document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset[lang]);
+  for (const el of document.querySelectorAll('[data-en]')) {
+    if (el.textContent !== el.dataset[lang]) el.textContent = el.dataset[lang];
+  }
   const interests = document.getElementById('interests');
-  interests.replaceChildren();
-  for (const topic of profile.interests[lang].split('·')) {
-    const span = document.createElement('span');
-    span.textContent = topic.trim();
-    interests.append(span);
+  const topics = profile.interests[lang].split('·').map(topic => topic.trim());
+  if (topics.length !== interests.children.length ||
+      topics.some((topic, i) => interests.children[i].textContent !== topic)) {
+    interests.replaceChildren(...topics.map(topic => {
+      const span = document.createElement('span');
+      span.textContent = topic;
+      return span;
+    }));
   }
   for (const button of languageButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
@@ -178,11 +186,13 @@ document.getElementById('copy-citation').addEventListener('click', async () => {
   }
 });
 
-// Check GitHub whenever the page becomes active, and keep the last known counts offline.
+// Leave the embedded counts in place until the visitor approaches the papers.
+const publications = document.getElementById('publications');
+let papersNearby = false;
 const starRefreshInterval = 4 * 60 * 1000;
 const starRefreshCooldown = 15 * 1000;
 const starCachePrefix = 'github-stars:v1:';
-const starNumberFormat = new Intl.NumberFormat('en-US');
+let starBadges;
 let lastStarRefresh = -Infinity;
 let starRetryAfter = 0;
 let starRefreshInProgress = false;
@@ -192,32 +202,36 @@ function validStarCount(count) {
 }
 
 function renderGithubStars(badge, count, updatedAt) {
-  badge.textContent = '★ ' + starNumberFormat.format(count);
+  badge.textContent = '★ ' + count.toLocaleString('en-US');
   badge.setAttribute('aria-label', count + ' GitHub stars');
   badge.title = 'GitHub stars · Checked ' + new Date(updatedAt).toLocaleString();
 }
 
-const starBadges = [];
-for (const link of document.querySelectorAll('[data-github-repo]')) {
-  const repo = link.dataset.githubRepo;
-  const badge = link.querySelector('.github-stars');
-  if (!badge || !/^[-\w.]+\/[-\w.]+$/.test(repo)) continue;
+function readStarBadges() {
+  const entries = [];
+  for (const link of document.querySelectorAll('[data-github-repo]')) {
+    const repo = link.dataset.githubRepo;
+    const badge = link.querySelector('.github-stars');
+    if (!badge || !/^[-\w.]+\/[-\w.]+$/.test(repo)) continue;
 
-  const key = starCachePrefix + repo;
-  let count = Number(badge.dataset.count);
-  let updatedAt = Number(badge.dataset.updatedAt);
-  try {
-    const cached = JSON.parse(localStorage.getItem(key));
-    if (cached && validStarCount(cached.count) && Number.isFinite(cached.updatedAt)
-        && cached.updatedAt > updatedAt && cached.updatedAt <= Date.now()) {
-      ({ count, updatedAt } = cached);
-    }
-  } catch {}
-  renderGithubStars(badge, count, updatedAt);
-  starBadges.push({ repo, badge, key });
+    const key = starCachePrefix + repo;
+    let count = Number(badge.dataset.count);
+    let updatedAt = Number(badge.dataset.updatedAt);
+    try {
+      const cached = JSON.parse(localStorage.getItem(key));
+      if (cached && validStarCount(cached.count) && Number.isFinite(cached.updatedAt)
+          && cached.updatedAt > updatedAt && cached.updatedAt <= Date.now()) {
+        ({ count, updatedAt } = cached);
+      }
+    } catch {}
+    renderGithubStars(badge, count, updatedAt);
+    entries.push({ repo, badge, key, updatedAt });
+  }
+  return entries;
 }
 
-async function refreshGithubStars({ repo, badge, key }) {
+async function refreshGithubStars(entry) {
+  const { repo, badge, key } = entry;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 6000);
   try {
@@ -242,6 +256,7 @@ async function refreshGithubStars({ repo, badge, key }) {
     if (!validStarCount(count)) return;
 
     const updatedAt = Date.now();
+    entry.updatedAt = updatedAt;
     renderGithubStars(badge, count, updatedAt);
     try {
       localStorage.setItem(key, JSON.stringify({ count, updatedAt }));
@@ -255,7 +270,7 @@ async function refreshGithubStars({ repo, badge, key }) {
 
 async function refreshVisibleStarCounts() {
   const now = Date.now();
-  if (document.visibilityState !== 'visible' || navigator.onLine === false
+  if (!papersNearby || document.visibilityState !== 'visible' || navigator.onLine === false
       || starRefreshInProgress || now < starRetryAfter
       || now - lastStarRefresh < starRefreshCooldown) return;
 
@@ -263,15 +278,22 @@ async function refreshVisibleStarCounts() {
   starRefreshInProgress = true;
   try {
     for (const entry of starBadges) {
-      if (document.visibilityState !== 'visible' || Date.now() < starRetryAfter) break;
-      await refreshGithubStars(entry);
+      if (!papersNearby || document.visibilityState !== 'visible' || Date.now() < starRetryAfter) break;
+      if (now - entry.updatedAt >= starRefreshInterval) await refreshGithubStars(entry);
     }
   } finally {
     starRefreshInProgress = false;
   }
 }
 
-void refreshVisibleStarCounts();
+const paperObserver = new IntersectionObserver(([entry]) => {
+  papersNearby = entry.isIntersecting;
+  if (!papersNearby) return;
+  starBadges ??= readStarBadges();
+  void refreshVisibleStarCounts();
+}, { rootMargin: '600px 0px' });
+paperObserver.observe(publications);
+
 setInterval(refreshVisibleStarCounts, starRefreshInterval);
 document.addEventListener('visibilitychange', refreshVisibleStarCounts);
 window.addEventListener('focus', refreshVisibleStarCounts);
