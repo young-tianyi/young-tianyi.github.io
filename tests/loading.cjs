@@ -145,14 +145,19 @@ test('only featured papers highlight their venue and wrapped title', async t => 
       lines: title.getClientRects().length,
       highlight: getComputedStyle(title).backgroundImage,
       badge: venue.backgroundColor,
+      text: venue.color,
     };
   });
   const style = await appearance();
   assert.ok(style.lines > 1);
   assert.match(style.highlight, /linear-gradient/);
-  assert.equal(style.badge, await page.locator('.logo circle').evaluate(el => getComputedStyle(el).fill));
+  assert.equal(style.badge, 'rgb(255, 235, 220)');
+  assert.equal(style.text, 'rgb(163, 65, 20)');
   await page.click('[data-lang=zh]');
-  assert.equal((await appearance()).highlight, style.highlight);
+  const translated = await appearance();
+  assert.equal(translated.badge, style.badge);
+  assert.equal(translated.text, style.text);
+  assert.equal(translated.highlight, style.highlight);
   const regular = page.locator('.publication:not(.featured) .papertitle');
   assert.ok(await regular.evaluateAll(titles =>
     titles.every(title => getComputedStyle(title).backgroundImage === 'none')));

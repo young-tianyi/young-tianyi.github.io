@@ -336,11 +336,13 @@ strong { color: var(--ink); font-weight: 720; }
 .paper h3 { text-wrap: pretty; }
 .featured .venue {
   display: inline-block;
-  line-height: 1.5;
-  padding: 3px 9px;
-  color: var(--ink);
-  background: var(--orange);
-  border-radius: 5px;
+  font-weight: 720;
+  line-height: 1.45;
+  letter-spacing: .045em;
+  padding: 2px 8px;
+  color: #a34114;
+  background: #ffebdc;
+  border-radius: 4px;
 }
 .featured .papertitle {
   background: linear-gradient(transparent 68%, #ffd2af 68% 96%, transparent 96%);

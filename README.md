@@ -6,7 +6,7 @@ A bilingual academic homepage for GitHub Pages. The original site used [Jon Barr
 
 - Edit `profile.js` for the profile, links and photo. Keep the initial English content and profile metadata in `index.html` in sync for search engines and visitors with JavaScript disabled.
 - Edit `index.html` for news, papers, links and experience.
-- Add `featured` to a paper’s class list in `index.html` (e.g. `<article class="publication featured">`) for an orange venue label and a light orange highlight under each line of the title. Remove `featured` to restore the regular style.
+- Add `featured` to a paper’s class list in `index.html` (e.g. `<article class="publication featured">`) for a pale apricot venue label with dark orange text and a light orange highlight under each line of the title. Remove `featured` to restore the regular style.
 - Edit `style.css` for responsive layouts and typography.
 - Edit `main.js` for navigation, language switching, BibTeX and GitHub stars.
 - Edit `scene.js` to change the depth palette or point cloud projection.
