@@ -131,3 +131,29 @@ test('failed drawing keeps the inline name', async t => {
   await checkFinished(page);
   assert.equal(await page.getByRole('heading', { name: 'Tianyi Yang' }).count(), 1);
 });
+
+test('only featured papers highlight their venue and wrapped title', async t => {
+  const page = await openPage(t, 'reduce');
+  await page.route('https://api.github.com/**', route => route.abort());
+  await page.goto(site + '#publications');
+  await page.evaluate(() => document.fonts.ready);
+  const paper = page.locator('.publication.featured').first();
+  const appearance = () => paper.evaluate(article => {
+    const title = article.querySelector('.papertitle');
+    const venue = getComputedStyle(article.querySelector('.venue'));
+    return {
+      lines: title.getClientRects().length,
+      highlight: getComputedStyle(title).backgroundImage,
+      badge: venue.backgroundColor,
+    };
+  });
+  const style = await appearance();
+  assert.ok(style.lines > 1);
+  assert.match(style.highlight, /linear-gradient/);
+  assert.equal(style.badge, await page.locator('.logo circle').evaluate(el => getComputedStyle(el).fill));
+  await page.click('[data-lang=zh]');
+  assert.equal((await appearance()).highlight, style.highlight);
+  const regular = page.locator('.publication:not(.featured) .papertitle');
+  assert.ok(await regular.evaluateAll(titles =>
+    titles.every(title => getComputedStyle(title).backgroundImage === 'none')));
+});
