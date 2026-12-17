@@ -280,7 +280,7 @@ h4 { font-size: 19px; letter-spacing: -.02em; line-height: 1.38; }
 #bio { font-size: clamp(16px, 1.24vw, 18px); line-height: 1.84; margin-top: 26px; }
 #bio p + p { margin-top: 1em; }
 strong { color: var(--ink); font-weight: 720; }
-#bio a, .entry a, .paper-press a {
+#bio a, #news a, .entry a, .paper-press a {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: #a9b6c0;
