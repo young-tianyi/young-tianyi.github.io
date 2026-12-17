@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css?v=20261213e">
+<link rel="stylesheet" href="style.css?v=20261217">
 <link rel="preload" as="image" href="assets/horizon.avif" type="image/avif" fetchpriority="high">
 <meta name="author" content="Tianyi Yang">
 <meta name="description" content="Tianyi Yang's academic homepage. BUPT undergraduate researching 3D vision, embodied intelligence, and coding agents. Publications, projects, and news.">
@@ -44,7 +44,7 @@
 </script>
 <link rel="icon" href="favicon.svg?v=20261212" type="image/svg+xml">
 <script src="profile.js?v=20261212" defer></script>
-<script src="main.js?v=20261213c" defer></script>
+<script src="main.js?v=20261217" defer></script>
 <script src="scene.js?v=20261213a" fetchpriority="low" defer></script>
 <script src="basketball.js?v=20261212" fetchpriority="low" defer></script>
 </head>
@@ -343,6 +343,7 @@
     <section id="news" aria-labelledby="news-title">
       <h2 id="news-title" data-en="News" data-zh="最新动态">News</h2>
       <ul>
+        <li><time data-en="Dec. 2026" data-zh="2026.12" datetime="2026-12">Dec. 2026</time><span data-en="One paper was accepted to ICLR 2027." data-zh="一篇论文被 ICLR 2027 录用。">One paper was accepted to ICLR 2027.</span></li>
         <li><time data-en="Nov. 2026" data-zh="2026.11" datetime="2026-11">Nov. 2026</time><span data-en="Two papers were accepted to AAAI 2027." data-zh="两篇论文被 AAAI 2027 录用。">Two papers were accepted to AAAI 2027.</span></li>
         <li><time data-en="Jul. 2026" data-zh="2026.07" datetime="2026-07">Jul. 2026</time><span data-en="One paper was accepted to ACM MM 2026." data-zh="一篇论文被 ACM MM 2026 录用。">One paper was accepted to ACM MM 2026.</span></li>
         <li><time data-en="Jun. 2026" data-zh="2026.06" datetime="2026-06">Jun. 2026</time><span data-en="One paper was accepted to Interspeech 2026." data-zh="一篇论文被 Interspeech 2026 录用。">One paper was accepted to Interspeech 2026.</span></li>
@@ -354,7 +355,11 @@
     <section id="publications" aria-labelledby="research-title">
       <div class="section-heading">
         <h2 id="research-title" data-en="Selected publications" data-zh="精选论文与手稿">Selected publications</h2>
-        <small data-en="* Equal contribution　† Corresponding author" data-zh="* 共同贡献　† 通讯作者">* Equal contribution　† Corresponding author</small>
+        <small>
+          <span data-en="* Equal contribution" data-zh="* 共同贡献">* Equal contribution</span>
+          <span data-en="† Corresponding author" data-zh="† 通讯作者">† Corresponding author</span>
+          <span data-en="‡ Project lead" data-zh="‡ 项目负责人">‡ Project lead</span>
+        </small>
       </div>
 
       <article class="publication featured" id="omninavbench">
@@ -377,22 +382,40 @@
         </div>
       </article>
 
-      <article class="publication" id="drive3r">
+      <article class="publication featured" id="drive3r">
         <a aria-label="Read Drive3R" class="figure" href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank"><img alt="Drive3R architecture for block-wise streaming 3D reconstruction" height="501" loading="lazy" decoding="async" fetchpriority="low" src="drive3r.webp" srcset="assets/drive3r-720.webp 720w, drive3r.webp 1200w" sizes="(max-width: 760px) 82vw, (max-width: 1136px) 28vw, 350px" width="1200"/></a>
         <div class="paper">
-          <div class="venue">arXiv 2026</div>
+          <div class="venue">ICLR 2027</div>
           <h3><a href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank"><span class="papertitle">Drive3R: Block-wise Streaming Geometric Foundation Models for Autonomous Driving</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
           <p class="authors"><strong>Tianyi Yang</strong>, Haojun Yang, Jipeng Xiao, Xuesong Chen, Shaoshuai Shi, Li Jiang, Zhipeng Zhang<sup>†</sup></p>
           <p class="paper-summary" data-en="Block-wise streaming 3D reconstruction for long driving sequences, combining local bidirectional context with confidence-aware re-anchoring to reduce drift." data-zh="面向长序列驾驶场景的分块流式三维重建，结合块内双向上下文与置信度感知重锚定，缓解长时序漂移。">Block-wise streaming 3D reconstruction for long driving sequences, combining local bidirectional context with confidence-aware re-anchoring to reduce drift.</p>
           <div class="resources">
             <a href="https://arxiv.org/abs/2610.15112" rel="noopener noreferrer" target="_blank">arXiv</a>
             <a href="https://arxiv.org/pdf/2610.15112" rel="noopener noreferrer" target="_blank"><span data-en="PDF" data-zh="全文">PDF</span></a>
-            <a href="https://silence-ai423.github.io/Drive3R/" rel="noopener noreferrer" target="_blank"><span data-en="Project" data-zh="项目主页">Project</span></a>
-            <a class="code-link" data-github-repo="AutoLab-SAI-SJTU/Drive3R" href="https://github.com/AutoLab-SAI-SJTU/Drive3R" rel="noopener noreferrer" target="_blank"><span data-en="Code" data-zh="代码">Code</span><span aria-label="29 GitHub stars" class="github-stars" data-count="29" data-updated-at="1795935074939">★ 29</span></a>
+            <a href="https://young-tianyi.github.io/Drive3R/" rel="noopener noreferrer" target="_blank"><span data-en="Project" data-zh="项目主页">Project</span></a>
+            <a class="code-link" data-github-repo="AutoLab-SAI-SJTU/Drive3R" href="https://github.com/AutoLab-SAI-SJTU/Drive3R" rel="noopener noreferrer" target="_blank"><span data-en="Code" data-zh="代码">Code</span><span aria-label="32 GitHub stars" class="github-stars" data-count="32" data-updated-at="1797511134000">★ 32</span></a>
             <a href="https://huggingface.co/Young857/Drive3R" rel="noopener noreferrer" target="_blank"><span data-en="Model" data-zh="模型">Model</span></a>
             <button class="bib-button" data-bib="drive3r">BibTeX</button>
           </div>
           <p class="paper-press"><span data-en="Media coverage: " data-zh="媒体报道：">Media coverage: </span><a data-en="Heart of Physical AI" data-zh="物理AI之心" href="https://mp.weixin.qq.com/s/BOw9YUZUfe_eVj4U1hCA9g" rel="noopener noreferrer" target="_blank">Heart of Physical AI</a></p>
+        </div>
+      </article>
+
+      <article class="publication" id="driveverse">
+        <a aria-label="Read DriveVerse" class="figure" href="https://arxiv.org/abs/2612.17071" rel="noopener noreferrer" target="_blank"><img alt="DriveVerse simulates a vehicle merging and another crossing at an intersection to evaluate driving policies" height="458" loading="lazy" decoding="async" fetchpriority="low" src="driveverse.webp" srcset="assets/driveverse-720.webp 720w, driveverse.webp 1200w" sizes="(max-width: 760px) 82vw, (max-width: 1136px) 28vw, 350px" width="1200"/></a>
+        <div class="paper">
+          <div class="venue">arXiv 2026</div>
+          <h3><a href="https://arxiv.org/abs/2612.17071" rel="noopener noreferrer" target="_blank"><span class="papertitle">DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation</span><svg aria-hidden="true" class="icon"><use href="#external"></use></svg></a></h3>
+          <p class="authors"><strong>Tianyi Yang<sup>*</sup></strong>, Chenjin Wang<sup>*</sup>, Zexuan Wen<sup>*</sup>, Tiangang Luo<sup>*</sup>, Tianle Chen<sup>‡</sup>, Zihan Zhou, Jun Gao, Wenzheng Chen<sup>†</sup></p>
+          <p class="paper-summary" data-en="DriveVerse combines traffic simulation with multi-view video generation to test driving policies in 90 safety-critical scenarios based on Waymo data." data-zh="DriveVerse 将交通仿真与多视角视频生成相结合，基于 Waymo 数据构建 90 个安全关键场景，用于闭环评测自动驾驶策略。">DriveVerse combines traffic simulation with multi-view video generation to test driving policies in 90 safety-critical scenarios based on Waymo data.</p>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2612.17071" rel="noopener noreferrer" target="_blank">arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.17071" rel="noopener noreferrer" target="_blank"><span data-en="PDF" data-zh="全文">PDF</span></a>
+            <a href="https://young-tianyi.github.io/driveverse/" rel="noopener noreferrer" target="_blank"><span data-en="Project" data-zh="项目主页">Project</span></a>
+            <a class="code-link" data-github-repo="young-tianyi/driveverse" href="https://github.com/young-tianyi/driveverse" rel="noopener noreferrer" target="_blank"><span data-en="Code" data-zh="代码">Code</span><span aria-label="13 GitHub stars" class="github-stars" data-count="13" data-updated-at="1797510965000">★ 13</span></a>
+            <a href="https://huggingface.co/datasets/Young857/DriveVerse-Final90" rel="noopener noreferrer" target="_blank"><span data-en="Dataset" data-zh="数据集">Dataset</span></a>
+            <button class="bib-button" data-bib="driveverse">BibTeX</button>
+          </div>
         </div>
       </article>
 

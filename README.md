@@ -42,6 +42,7 @@ Website: https://young-tianyi.github.io/
 
 - OmniNavBench: https://github.com/AutoLab-SAI-SJTU/OmniNavBench
 - Drive3R: https://arxiv.org/abs/2610.15112
+- DriveVerse: https://arxiv.org/abs/2612.17071
 - OpenDepth: https://arxiv.org/abs/2610.17610
 
 Paper thumbnails are sourced from their respective papers. The OmniNavBench thumbnail uses the teaser (Figure 1) extracted from https://arxiv.org/pdf/2605.09441. Layout references: https://jonbarron.info/ and https://ericaire.github.io/.
@@ -60,7 +61,8 @@ Paper thumbnails are sourced from their respective papers. The OmniNavBench thum
 ## Publication resources
 
 - OmniNavBench project and leaderboard: https://huggingface.co/spaces/Sun-Season/omni-nav-bench (live app: https://sun-season-omni-nav-bench.static.hf.space/index.html); dataset: https://huggingface.co/datasets/AutoLab-SJTU/OmniNavBench.
-- Drive3R code: https://github.com/AutoLab-SAI-SJTU/Drive3R; model weights: https://huggingface.co/Young857/Drive3R.
+- Drive3R [project](https://young-tianyi.github.io/Drive3R/), [code](https://github.com/AutoLab-SAI-SJTU/Drive3R) and [model weights](https://huggingface.co/Young857/Drive3R).
+- DriveVerse [project](https://young-tianyi.github.io/driveverse/), [code](https://github.com/young-tianyi/driveverse) and [Final90 dataset](https://huggingface.co/datasets/Young857/DriveVerse-Final90). The thumbnail uses the project’s [Figure 1](https://young-tianyi.github.io/driveverse/assets/teaser.webp).
 - OpenDepth code: https://github.com/zmkshakespar/OpenDepth. Its project-page link is intentionally omitted at the author's request.
 
 ## Profile illustration

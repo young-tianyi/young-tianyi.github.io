@@ -307,6 +307,7 @@ strong { color: var(--ink); font-weight: 720; }
   gap: 14px;
   margin-bottom: 56px;
 }
+.section-heading small { display: flex; flex-wrap: wrap; gap: 2px 1em; }
 .publication {
   display: grid;
   grid-template-columns: 33% minmax(0, 1fr);
@@ -351,6 +352,7 @@ strong { color: var(--ink); font-weight: 720; }
 }
 @media (min-width: 761px) {
   .featured h3 { max-width: 18.5em; text-wrap: balance; }
+  #drive3r.featured h3 { max-width: 22em; }
 }
 .paper h3 .icon { width: .84em; height: .84em; margin: 0 0 -.04em .22em; }
 .authors { color: var(--muted); font-size: 15px; margin-top: 12px; }

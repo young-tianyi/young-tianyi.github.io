@@ -150,12 +150,19 @@ const citations = {
   year = {2026},
   url = {https://arxiv.org/abs/2610.17610}
 }`,
-  drive3r: `@article{yang2026drive3r,
-  title = {Drive3R: Block-wise Streaming Geometric Foundation Models for Autonomous Driving},
+  drive3r: `@inproceedings{yang2027drive3r,
+  title = {{Drive3R}: Block-wise Streaming Geometric Foundation Models for Autonomous Driving},
   author = {Yang, Tianyi and Yang, Haojun and Xiao, Jipeng and Chen, Xuesong and Shi, Shaoshuai and Jiang, Li and Zhang, Zhipeng},
-  journal = {arXiv preprint arXiv:2610.15112},
-  year = {2026},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
   url = {https://arxiv.org/abs/2610.15112}
+}`,
+  driveverse: `@article{yang2026driveverse,
+  title = {{DriveVerse}: Agentic Driving World Modeling for Generation, Simulation and Evaluation},
+  author = {Yang, Tianyi and Wang, Chenjin and Wen, Zexuan and Luo, Tiangang and Chen, Tianle and Zhou, Zihan and Gao, Jun and Chen, Wenzheng},
+  journal = {arXiv preprint arXiv:2612.17071},
+  year = {2026},
+  url = {https://arxiv.org/abs/2612.17071}
 }`,
 };
 

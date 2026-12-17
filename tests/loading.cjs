@@ -78,6 +78,8 @@ test('defer auxiliary requests, cancel pending views and reuse downloaded data',
   assert.ok(await page.locator('.signature').isVisible());
   assert.equal(maps, 0);
   assert.equal(counts, 0);
+  const repoCount = await page.locator('[data-github-repo]').count();
+  assert.ok(repoCount > 0);
 
   await page.click('[data-view=points]');
   await page.waitForSelector('[data-view=points][aria-busy=true]');
@@ -95,11 +97,11 @@ test('defer auxiliary requests, cancel pending views and reuse downloaded data',
   const refreshed = () => Array.from(document.querySelectorAll('.github-stars'))
     .every(el => el.textContent === '★ 919');
   await page.waitForFunction(refreshed);
-  assert.equal(counts, 3);
+  assert.equal(counts, repoCount);
   await page.reload();
   await page.locator('#publications').scrollIntoViewIfNeeded();
   await page.waitForFunction(refreshed);
-  assert.equal(counts, 3);
+  assert.equal(counts, repoCount);
 });
 
 test('a visit to About saves the handwriting for the first visible trip home', async t => {
@@ -137,7 +139,7 @@ test('only featured papers highlight their venue and wrapped title', async t => 
   await page.route('https://api.github.com/**', route => route.abort());
   await page.goto(site + '#publications');
   await page.evaluate(() => document.fonts.ready);
-  const paper = page.locator('.publication.featured').first();
+  const paper = page.locator('#drive3r');
   const appearance = () => paper.evaluate(article => {
     const title = article.querySelector('.papertitle');
     const venue = getComputedStyle(article.querySelector('.venue'));
@@ -161,4 +163,24 @@ test('only featured papers highlight their venue and wrapped title', async t => 
   const regular = page.locator('.publication:not(.featured) .papertitle');
   assert.ok(await regular.evaluateAll(titles =>
     titles.every(title => getComputedStyle(title).backgroundImage === 'none')));
+});
+
+test('Drive3R follows RSS and DriveVerse keeps its preprint citation and regular style', async t => {
+  const page = await openPage(t, 'reduce');
+  await page.route('https://api.github.com/**', route => route.abort());
+  await page.goto(site + '#publications');
+  const entries = await page.locator('#omninavbench, #drive3r, #driveverse').evaluateAll(papers =>
+    papers.map(paper => [paper.id, paper.querySelector('.venue').textContent, paper.classList.contains('featured')]));
+  assert.deepEqual(entries, [
+    ['omninavbench', 'RSS 2026', true],
+    ['drive3r', 'ICLR 2027', true],
+    ['driveverse', 'arXiv 2026', false],
+  ]);
+  await page.click('[data-bib="drive3r"]');
+  const citation = page.locator('#citation-text');
+  assert.match(await citation.innerText(), /@inproceedings[\s\S]*International Conference on Learning Representations[\s\S]*year = \{2027\}/);
+  await page.click('#close-dialog');
+  await page.click('[data-lang=zh]');
+  await page.click('[data-bib="driveverse"]');
+  assert.match(await citation.innerText(), /@article\{yang2026driveverse,[\s\S]*arXiv:2612\.17071/);
 });
