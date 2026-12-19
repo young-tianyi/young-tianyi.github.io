@@ -97,6 +97,9 @@ window.addEventListener('pageshow', updateHeader);
 
 const languageButtons = document.querySelectorAll('[data-lang]');
 function setLanguage(lang) {
+  // In WebKit, translated text above the card can scroll a playing preview out of view.
+  const project = lang !== language ? document.querySelector('.project') : null;
+  const previewRect = project?.getBoundingClientRect();
   language = lang;
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.getElementById('bio').innerHTML = profile.bio[lang];
@@ -129,10 +132,69 @@ function setLanguage(lang) {
   }
   document.getElementById('close-dialog').setAttribute('aria-label', lang === 'zh' ? '关闭引用' : 'Close citation');
   document.querySelector('.court').setAttribute('aria-label', lang === 'zh' ? '让篮球弹跳' : 'Bounce the basketball');
+  if (previewRect && previewRect.top < innerHeight && previewRect.bottom > 0) {
+    window.scrollBy({ top: project.getBoundingClientRect().top - previewRect.top, behavior: 'instant' });
+  }
   updateHeader();
 }
 languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 setLanguage(language);
+
+function setupProjectPreview(video) {
+  const toggle = video.closest('.project').querySelector('.project-toggle');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  const limitData = connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+  let enabled = !reducedMotion.matches && !limitData;
+  let visible = false;
+
+  function updatePlayback() {
+    if (!visible || document.hidden || !enabled) {
+      video.pause();
+      return;
+    }
+    // Assign one source on first use so even metadata waits for the card.
+    if (!video.hasAttribute('src')) {
+      const small = limitData || video.clientWidth <= 540;
+      video.muted = true;
+      video.src = small ? video.dataset.smallSrc : video.dataset.src;
+    }
+    video.play().catch(error => {
+      // Safari may require a tap. A scroll-triggered pause can also abort play().
+      if (error.name !== 'AbortError') {
+        enabled = false;
+        toggle.classList.remove('playing');
+      }
+    });
+  }
+
+  video.addEventListener('playing', () => video.classList.add('ready'));
+  video.addEventListener('play', () => toggle.classList.add('playing'));
+  video.addEventListener('pause', () => toggle.classList.remove('playing'));
+  video.addEventListener('error', () => {
+    enabled = false;
+    video.classList.remove('ready');
+    toggle.hidden = true;
+  });
+  toggle.addEventListener('click', () => {
+    enabled = video.paused;
+    updatePlayback();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      enabled = false;
+      updatePlayback();
+    }
+  });
+  document.addEventListener('visibilitychange', updatePlayback);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .15;
+    updatePlayback();
+  }, { threshold: .15 });
+  observer.observe(video);
+  toggle.hidden = false;
+}
+document.querySelectorAll('.project-cover video').forEach(setupProjectPreview);
 
 const citations = {
   omninavbench: `@inproceedings{sun2026omninavbench,

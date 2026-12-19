@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css?v=20261219">
+<link rel="stylesheet" href="style.css?v=20261219b">
 <link rel="preload" as="image" href="assets/horizon.avif" type="image/avif" fetchpriority="high">
 <meta name="author" content="Tianyi Yang">
 <meta name="description" content="Tianyi Yang's academic homepage. BUPT undergraduate researching 3D vision, embodied intelligence, and coding agents. Publications, projects, and news.">
@@ -44,7 +44,7 @@
 </script>
 <link rel="icon" href="favicon.svg?v=20261212" type="image/svg+xml">
 <script src="profile.js?v=20261212" defer></script>
-<script src="main.js?v=20261217" defer></script>
+<script src="main.js?v=20261219b" defer></script>
 <script src="scene.js?v=20261213a" fetchpriority="low" defer></script>
 <script src="basketball.js?v=20261212" fetchpriority="low" defer></script>
 </head>
@@ -444,10 +444,14 @@
     <section id="projects" aria-labelledby="projects-title">
       <h2 class="section-heading" id="projects-title" data-en="Selected projects" data-zh="精选项目">Selected projects</h2>
       <article class="project" id="dc-slam" aria-labelledby="dc-slam-title">
-        <picture class="project-cover">
-          <source type="image/avif" srcset="assets/dc-slam.avif">
-          <img src="assets/dc-slam.webp" alt="" width="1024" height="576" loading="lazy" decoding="async" fetchpriority="low">
-        </picture>
+        <div class="project-cover">
+          <picture>
+            <source type="image/avif" srcset="assets/dc-slam.avif?v=2">
+            <img src="assets/dc-slam.webp?v=2" alt="" width="832" height="468" loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
+          <video muted loop playsinline preload="none" aria-hidden="true"
+            data-src="assets/dc-slam-courtyard.mp4" data-small-src="assets/dc-slam-courtyard-sm.mp4"></video>
+        </div>
         <div class="project-copy">
           <div class="project-team">
             <img src="assets/depthcore-white.svg" alt="" width="26" height="26" loading="lazy" decoding="async" fetchpriority="low">
@@ -460,6 +464,16 @@
             <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
         </div>
+        <button type="button" class="project-toggle" hidden>
+          <span class="play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12Z"/></svg>
+            <span class="visually-hidden" data-en="Play DC-SLAM preview" data-zh="播放 DC-SLAM 预览">Play DC-SLAM preview</span>
+          </span>
+          <span class="pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            <span class="visually-hidden" data-en="Pause DC-SLAM preview" data-zh="暂停 DC-SLAM 预览">Pause DC-SLAM preview</span>
+          </span>
+        </button>
       </article>
     </section>
 

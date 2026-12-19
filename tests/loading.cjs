@@ -150,12 +150,43 @@ test('the mobile Projects menu and both DC-SLAM news links work in either langua
     await page.waitForSelector('nav a[href="#projects"][aria-current]', { state: 'attached' });
     assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('#projects-title').innerText(), lang === 'zh' ? '精选项目' : 'Selected projects');
+    assert.equal(await page.locator('#dc-slam video').getAttribute('src'), null);
     const coverLink = await page.locator('#dc-slam .project-cover').evaluate(cover => {
       const box = cover.getBoundingClientRect();
       return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest('a')?.href;
     });
     assert.equal(coverLink, project);
   }
+});
+
+test('the courtyard clip loads only on entry, pauses off screen and respects manual pause', async t => {
+  const page = await openPage(t);
+  await page.route('https://api.github.com/**', route => route.abort());
+  const requests = new Set();
+  page.on('request', request => {
+    if (request.url().endsWith('.mp4')) requests.add(request.url());
+  });
+  await page.goto(site);
+  const clip = page.locator('#dc-slam video');
+  assert.equal(await clip.getAttribute('src'), null);
+  assert.equal(requests.size, 0);
+  const jump = id => page.evaluate(id => {
+    document.getElementById(id).scrollIntoView({ behavior: 'instant' });
+  }, id);
+  await jump('projects');
+  await page.waitForFunction(() => document.querySelector('#dc-slam video').currentTime > .1);
+  assert.deepEqual([...requests], [new URL('assets/dc-slam-courtyard-sm.mp4', site).href]);
+  await page.click('[data-lang=zh]');
+  assert.ok(await clip.evaluate(video => video.getBoundingClientRect().top > 0));
+  await jump('news');
+  await page.waitForFunction(() => document.querySelector('#dc-slam video').paused);
+  await jump('projects');
+  await page.getByRole('button', { name: '暂停 DC-SLAM 预览' }).click();
+  await jump('news');
+  await page.waitForSelector('nav a[href="#news"][aria-current]', { state: 'attached' });
+  await jump('projects');
+  await page.waitForSelector('nav a[href="#projects"][aria-current]', { state: 'attached' });
+  assert.ok(await clip.evaluate(video => video.paused));
 });
 
 test('only featured papers highlight their venue and wrapped title', async t => {
