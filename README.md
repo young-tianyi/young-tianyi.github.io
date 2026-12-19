@@ -42,7 +42,7 @@ Website: https://young-tianyi.github.io/
 
 ## Sources and credits
 
-- [DC-SLAM](https://depthcore-intelligence.github.io/dc-slam/) uses the DepthCore owl and a cropped, looped excerpt of the [Courtyard sequence](https://depthcore-intelligence.github.io/dc-slam/media/courtyard-full.mp4). The still cover is its first frame. The underlying [LaMAria dataset](https://lamaria.ethz.ch/slam_datasets) is by Krishnan et al., ICCV 2025 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- [DC-SLAM](https://depthcore-intelligence.github.io/dc-slam/) uses the [DepthCore logo for dark backgrounds](https://depthcore-intelligence.github.io/dc-slam/assets/depthcore-dark.svg?v=serif2) and a cropped, looped excerpt of the [Courtyard sequence](https://depthcore-intelligence.github.io/dc-slam/media/courtyard-full.mp4). The still cover is its first frame. The underlying [LaMAria dataset](https://lamaria.ethz.ch/slam_datasets) is by Krishnan et al., ICCV 2025 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - OmniNavBench: https://github.com/AutoLab-SAI-SJTU/OmniNavBench
 - Drive3R: https://arxiv.org/abs/2610.15112
 - DriveVerse: https://arxiv.org/abs/2612.17071
