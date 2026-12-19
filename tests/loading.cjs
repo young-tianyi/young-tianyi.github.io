@@ -134,6 +134,30 @@ test('failed drawing keeps the inline name', async t => {
   assert.equal(await page.getByRole('heading', { name: 'Tianyi Yang' }).count(), 1);
 });
 
+test('the mobile Projects menu and both DC-SLAM news links work in either language', async t => {
+  const page = await openPage(t, 'reduce');
+  await page.route('https://api.github.com/**', route => route.abort());
+  await page.goto(site + '#news');
+  const project = 'https://depthcore-intelligence.github.io/dc-slam/';
+  const news = page.locator('#news li').filter({ hasText: 'DC-SLAM' });
+  for (const lang of ['en', 'zh']) {
+    await page.click(`[data-lang="${lang}"]`);
+    assert.equal(await news.getByText('DC-SLAM', { exact: true }).getAttribute('href'), project);
+    assert.equal(await news.getByText('LaMAria', { exact: true }).getAttribute('href'),
+      'https://lamaria.ethz.ch/leaderboard?in=mono');
+    await page.click('#menu');
+    await page.click('nav a[href="#projects"]');
+    await page.waitForSelector('nav a[href="#projects"][aria-current]', { state: 'attached' });
+    assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('#projects-title').innerText(), lang === 'zh' ? '精选项目' : 'Selected projects');
+    const coverLink = await page.locator('#dc-slam .project-cover').evaluate(cover => {
+      const box = cover.getBoundingClientRect();
+      return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest('a')?.href;
+    });
+    assert.equal(coverLink, project);
+  }
+});
+
 test('only featured papers highlight their venue and wrapped title', async t => {
   const page = await openPage(t, 'reduce');
   await page.route('https://api.github.com/**', route => route.abort());

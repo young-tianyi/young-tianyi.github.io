@@ -5,7 +5,8 @@ A bilingual academic homepage for GitHub Pages. The original site used [Jon Barr
 ## Edit your page
 
 - Edit `profile.js` for the profile, links and photo. Keep the initial English content and profile metadata in `index.html` in sync for search engines and visitors with JavaScript disabled.
-- Edit `index.html` for news, papers, links and experience.
+- Edit `index.html` for news, papers, projects, links and experience.
+- To add a project, copy an `article.project` inside `#projects` and update its IDs, labels, links and bilingual description. Choose a wide cover with the subject toward the right. The text sits on the left on desktop and below the image on phones.
 - Add `featured` to a paper’s class list in `index.html` (e.g. `<article class="publication featured">`) for a pale apricot venue label with dark orange text and a light orange highlight under each line of the title. Remove `featured` to restore the regular style.
 - Edit `style.css` for responsive layouts and typography.
 - Edit `main.js` for navigation, language switching, BibTeX and GitHub stars.
@@ -40,6 +41,7 @@ Website: https://young-tianyi.github.io/
 
 ## Sources and credits
 
+- [DC-SLAM](https://depthcore-intelligence.github.io/dc-slam/) uses the original DepthCore owl mark and courtyard point cloud poster from the project page. The image is cropped in the layout. The underlying [LaMAria dataset](https://lamaria.ethz.ch/slam_datasets) is by Krishnan et al., ICCV 2025 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - OmniNavBench: https://github.com/AutoLab-SAI-SJTU/OmniNavBench
 - Drive3R: https://arxiv.org/abs/2610.15112
 - DriveVerse: https://arxiv.org/abs/2612.17071
